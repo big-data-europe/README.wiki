@@ -1,3 +1,5 @@
+***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
+
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
 | Website                | _http://example.com/_                                            |
