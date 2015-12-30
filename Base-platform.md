@@ -19,10 +19,12 @@ An application running on the BDE platform can be seen as a pipeline consisting 
 
 A base Docker image offers a template implementation for a specific technology. This template can be easily extended by a programmer with his own custom implementation to solve a particular problem. Should some base technology not be supported yet, a new base image can be built. The selection of technologies that will be provided as base images mainly depends on the pilot cases that need to be implemented.
 
-# Manual Installation
+# Installation
+### Manual
 A manual installation guide of the platform can be found in [WP3 Deliverable 3.3, section 5.2 'HOWTO: Setup the Base Platform'](http://www.big-data-europe.eu/wp-content/uploads/D3.3-Big_Data_Integrator_Deployment_and_Component_Interface_Specification.pdf).
 
-# Chef Installation
+### Chef
 See [big-data-europe/chef-base-platform-cookbook](https://github.com/big-data-europe/chef-base-platform-cookbook).
 
-
+### Vagrant
+See [big-data-europe/vagrant-mesos-multinode](https://github.com/big-data-europe/vagrant-mesos-multinode).
