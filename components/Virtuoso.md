@@ -1,24 +1,15 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
-
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| Website                | http://virtuoso.openlinksw.com/                                  |
+| Supported versions     | 7.2.0                                                            |
+| Current responsible(s) | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
+| Docker image(s)        | tenforce/virtuoso-v7.2.0-latest                                  |
+| More info              | https://github.com/openlink/virtuoso-opensource                  |
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Database management systems for data that is modelled using RDF, backed by an RDBMS. It is available in open-source and commercial editions. Data can be queried using [SPARQL](http://www.w3.org/TR/2013/REC-sparql11-overview-20130321/).
 
 # Example usage
 
