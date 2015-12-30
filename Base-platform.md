@@ -19,7 +19,7 @@ On top of the kernel layer there is a service layer providing frameworks that in
 ### Applications
 An application running on the BDE platform can be seen as a pipeline consisting of multiple components, which are wired together in order to solve a specific Big Data problem. The components will be packaged in [Docker](https://www.docker.com/) containers. In order to encourage technology reuse and to facilitate the development of a component, the BDE platform will provide [base Docker images](https://hub.docker.com/r/bde2020/).
 
-A base Docker image offers a template implementation for a specific technology. This template can be easily extended by a programmer with his own custom implementation to solve a particular problem. Should some base technology not be supported yet, a new base image can be built. The selection of technologies that will be provided as base images mainly depends on the pilot cases that need to be implemented.
+A base Docker image offers a template implementation for a specific technology. This template can be easily extended by a programmer with his own custom implementation to solve a particular problem. Should some base technology not be supported yet, a new base image can be built. The selection of technologies that will be provided as base images mainly depends on the pilot cases that need to be implemented. An overview of the supported components can be found [[here|Components]].
 
 # Installation
 ### Manual
