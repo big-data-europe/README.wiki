@@ -1,0 +1,39 @@
+In order to encourage technology reuse and to facilitate the development of a component, the BDE platform will provide support for a set of components, mainly by providing base Docker images. This selection of technologies is , however, by no means fixed. In the fast moving space of Big Data, it may be that new technologies rise, whilst others fall out of grace. The selection of technologies that will be provided as base images also depends on the pilot cases that need to be implemented.
+
+### Computational frameworks
+* [[Flink]]
+* [[Spark]]
+* [[Storm]]
+
+### Data storage
+* [[Cassandra]]
+* [[CouchDB]]
+* [[HBase]]
+* [[Hive]]
+* [[MongoDB]]
+* [[Redis]]
+* [[ScyllaDB]]
+* [[Virtuoso]]
+
+### Data acquisition
+* [[Flume]]
+
+### Message passing
+* [[Kafka]]
+* [[Rabbit MQ]]
+
+### Search engines
+* [[Elasticsearch]]
+* [[Solr]]
+
+### Semantic components
+* [[DEER]]
+* [[EDCAT]]
+* [[FOX]]
+* [[GeoTriples]]
+* [[Limes]]
+* [[SEMAGROW engine]]
+* [[Sextant]]
+* [[Silk]]
+* [[Strabon]]
+* [[UnifiedViews]]
