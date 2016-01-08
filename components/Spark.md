@@ -2,18 +2,14 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
+| Website                | http://spark.apache.org/                                         |
+| Supported versions     | 1.5.1 (Hadoop 2.6)                                               |
+| Current responsible(s) | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| Docker image(s)        | bde2020/spark-master:1.5.1-hadoop2.6                             |
+|                        | bde2020/spark-worker:1.5.1-hadoop2.6                             |
+|                        | bde2020/spark-java-template:1.5.1-hadoop2.6                      |
+| More info              | Demo: https://github.com/big-data-europe/demo-spark-sensor-data  |      
 |                        |                                                                  |
 
 # Short description
