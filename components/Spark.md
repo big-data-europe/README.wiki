@@ -31,4 +31,4 @@ Building and running your Spark application on top of the Spark cluster is as si
 The repository [big-data-europe/demo-spark-sensor-data](https://github.com/big-data-europe/demo-spark-sensor-data) contains a demo application in Java which also integrates with HDFS.
 
 # Scaling
-_Describe in short what our options are for scaling this component_
+RDDs are fault-tolerant collections of elements that can be operated on in parallel. As a consequence, Spark applications scale automatically when augmenting the number of Spark worker nodes in the cluster.
