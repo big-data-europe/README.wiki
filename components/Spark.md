@@ -17,9 +17,12 @@
 _Between one and five paragraphs describing what this component does, and why you want to use it_
 
 # Example usage
+Building and running your Spark application on top of the Spark cluster is as simple as extending a template Docker image. Check the template's README for further documentation.
+* [Java template](https://github.com/big-data-europe/docker-spark/tree/master/template/java)
+* Scala template (will be added soon)
+* Python template (will be added soon)
 
-_How you can start this on the BDE platform + example implementation_
+The repository [big-data-europe/demo-spark-sensor-data](https://github.com/big-data-europe/demo-spark-sensor-data) contains a demo application in Java which also integrates with HDFS.
 
 # Scaling
-
 _Describe in short what our options are for scaling this component_
