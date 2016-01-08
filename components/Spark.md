@@ -9,12 +9,18 @@
 | Docker image(s)        | bde2020/spark-master:1.5.1-hadoop2.6                             |
 |                        | bde2020/spark-worker:1.5.1-hadoop2.6                             |
 |                        | bde2020/spark-java-template:1.5.1-hadoop2.6                      |
-| More info              | Demo: https://github.com/big-data-europe/demo-spark-sensor-data  |      
+| More info              | http://spark.apache.org/docs/latest/programming-guide.html       |   
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Apache Spark is an in-memory data processing engine. It provides APIs in Java, Python and Scala which try to simplify the programming complexity by introducing the abstraction of [Resilient Distributed Datasets (RDD)](http://spark.apache.org/docs/latest/programming-guide.html#resilient-distributed-datasets-rdds), i.e. a logical collection of data partitioned across machines. The way applications manipulate RDDs is similar to manipulating local collections of data.
+
+On top of its core, Apache Spark provides 4 libraries:
+* **Spark SQL** - Library to make Spark work with (semi-)structured data by providing a data abstraction SchemaRDD/DataFrame on top of Spark core. The library also provides SQL support and a domain-specific language to manipulate SchemaRDD/DataFrame.
+* **Spark streaming** - Library that adds stream data processing to Spark core. Spark streaming makes it easy to build scalable fault-tolerant streaming applications by ingesting data in mini-batches. Moreover, application code developed for batch processing can be reused for stream processing in Spark.
+* **Mlib Machine Learning Library** - Library that provides a Machine Learning framework on top of Spark core. 
+* **GraphX** - Library that provides a distributed graph processing framework on top of Spark core. GraphX comes with a variety of graph algorithms unifying ETL, exploratory analysis, and iterative graph computation within a single system.
 
 # Example usage
 Building and running your Spark application on top of the Spark cluster is as simple as extending a template Docker image. Check the template's README for further documentation.
