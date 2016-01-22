@@ -52,4 +52,4 @@ $ geotriples-cmd dump_rdf  -rml [-f format] [-b baseURI] [-o rdfoutfile] [-s eps
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+The functionality of GeoTriples is of linear complexity. To tackle the significant disk overhead that may arise in large datasets, its functionality will be adapted to the MapReduce paradigm in the future.
