@@ -2,18 +2,16 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
+| Website                | https://github.com/LinkedEOData/GeoTriples                       |
+| Supported versions     | latest                                                           |
+| Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
+| Docker image(s)        | gpapadis84/geotriples                                            |
 |                        | bde2020/spark-master:latest                                      |
 |                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| More info              | http://event.cwi.nl/terracognita2014/terra2014_3.pdf             |
+|                        | http://ceur-ws.org/Vol-1272/paper_117.pdf                        |
 |                        |                                                                  |
 
 # Short description
