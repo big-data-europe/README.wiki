@@ -19,7 +19,7 @@ Silk is an open source framework for integrating heterogeneous data sources that
 
 # Example usage
 
-    docker run -p 9000:9000 gpapadis84/silk
+    docker run -p 9000:9000 gpapadis84/silk-workbench
 
 Then, open your browser to 
 
