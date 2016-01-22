@@ -19,10 +19,9 @@ Its user-friendly interface allows both domain experts and non-experts to take a
 
 # Example usage
 
-    docker pull gpapadis84/sextant
     docker run -p 9999:8080 gpapadis84/sextant
 
-Then, open your browser to localhost:9999/Sextant_New.
+Then, open your browser to localhost:9999/Sextant_v2.0
 
 # Scaling
 
