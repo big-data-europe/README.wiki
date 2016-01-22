@@ -2,18 +2,15 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
+| Website                | http://silkframework.org/                                        |
+| Supported versions     | 2.6.1                                                            |
+| Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| Docker image(s)        | gpapadis84/silk-workbench                                        |
+| More info              | http://silkframework.org                                         |
+|                        | http://wifo5-03.informatik.uni-mannheim.de/bizer/pub/VolzBizerGaedkeKobilarov-ISWC2009-Silk.pdf |
+|                        | http://events.linkeddata.org/ldow2009/papers/ldow2009_paper13.pdf|
 |                        |                                                                  |
 
 # Short description
