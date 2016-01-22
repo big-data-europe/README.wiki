@@ -7,7 +7,7 @@
 | Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | gpapadis84/silk-workbench                                        |
+| Docker image(s)        | [gpapadis84/silk-workbench](https://hub.docker.com/r/gpapadis84/silk-workbench)                                        |
 | More info              | http://silkframework.org                                         |
 |                        | http://wifo5-03.informatik.uni-mannheim.de/bizer/pub/VolzBizerGaedkeKobilarov-ISWC2009-Silk.pdf |
 |                        | http://events.linkeddata.org/ldow2009/papers/ldow2009_paper13.pdf|
