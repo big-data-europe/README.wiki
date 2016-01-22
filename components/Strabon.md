@@ -2,27 +2,28 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
+| Website                | http://strabon.di.uoa.gr/                                        |
+| Supported versions     | latest                                                           |
+| Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
+| Docker image(s)        | gpapadis84/strabon                                               |
 |                        | bde2020/spark-master:latest                                      |
 |                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| More info              | http://link.springer.com/chapter/10.1007/978-3-642-35176-1_19    |
+|                        | http://strabon.di.uoa.gr/publications                            |
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Strabon is a semantic spatiotemporal RDF store. You can use it to store linked geospatial data that changes over time and pose queries using two popular extensions of SPARQL. Strabon supports spatial datatypes enabling the serialization of geometric objects in OGC standards WKT and GML. It also offers spatial and temporal selections, spatial and temporal joins, a rich set of spatial functions similar to those offered by geospatial relational database systems and support for multiple Coordinate Reference Systems. Strabon can be used to model temporal domains and concepts such as events, facts that change over time etc. through its support for valid time of triples, and a rich set of temporal functions. Strabon is built by extending the well-known RDF store Sesame and extends Sesame’s components to manage thematic, spatial and temporal data that is stored in the backend RDBMS. Currently, Strabon is the only fully implemented RDF store with rich spatial and temporal functionalities, as its main query language, stSPARQL, allows for querying time-evolving geospatial data. Strabon also supports the querying of static geospatial data expressed in RDF using a subset of the recent OGC standard, GeoSPARQ.
 
 # Example usage
 
-_How you can start this on the BDE platform + example implementation_
+    docker pull gpapadis84/strabon
+    docker run -p 9990:8080 gpapadis84/strabon
+
+
 
 # Scaling
 
