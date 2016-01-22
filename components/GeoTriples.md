@@ -7,7 +7,7 @@
 | Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | gpapadis84/geotriples                                            |
+| Docker image(s)        | [gpapadis84/geotriples](https://hub.docker.com/r/gpapadis84/geotriples)                                           |
 | More info              | http://event.cwi.nl/terracognita2014/terra2014_3.pdf             |
 |                        | http://ceur-ws.org/Vol-1272/paper_117.pdf                        |
 |                        |                                                                  |
