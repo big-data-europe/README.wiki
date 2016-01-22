@@ -2,18 +2,16 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
+| Website                | http://sextant.di.uoa.gr                                         |
+| Supported versions     | 2.0                                                              |
+| Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
+| Docker image(s)        | gpapadis84/sextant                                               |
 |                        | bde2020/spark-master:latest                                      |
 |                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| More info              | http://www.sciencedirect.com/science/article/pii/S1570826815000864|
+|                        | http://sextant.di.uoa.gr/data/thesis.pdf                         |
 |                        |                                                                  |
 
 # Short description
