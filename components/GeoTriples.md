@@ -16,7 +16,12 @@
 
 # Short description
 
-GeoTriples is a tool for publishing geospatial data as Linked Open Geospatial Data. 
+GeoTriples is a tool that allows for transforming Earth Observation data and geospatial data into RDF graphs,
+publishing them as Linked Open Geospatial Data. It goes beyond the state of the art by extending the R2RML
+mapping language to be able to deal with the specificities of geospatial data. It is a semi-automated tool  that  allows  the  publication of geospatial information into an RDF graph using the state-of-the-art vocabularies like GeoSPARQL and stSPARQL, but at the same time it is not tightly coupled to a specific vocabulary.
+
+# Example usage
+
 It offers the following two functionalities for processing relational databases, shapefiles and XML files:
 
 **Automatic generation of R2RML/RML mappings**
@@ -46,10 +51,6 @@ $ geotriples-cmd dump_rdf [-rml] [-f format] [-b baseURI] [-o rdfoutfile] [-s ep
 ```bash
 $ geotriples-cmd dump_rdf  -rml [-f format] [-b baseURI] [-o rdfoutfile] [-s epsgcode] inputRMLmappingfile
 ```
-
-# Example usage
-
-_How you can start this on the BDE platform + example implementation_
 
 # Scaling
 
