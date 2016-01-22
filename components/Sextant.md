@@ -8,15 +8,14 @@
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
 | Docker image(s)        | gpapadis84/sextant                                               |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
 | More info              | http://www.sciencedirect.com/science/article/pii/S1570826815000864|
 |                        | http://sextant.di.uoa.gr/data/thesis.pdf                         |
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Sextant is a web application for visualizing, exploring and interacting with time-evolving linked geospatial data.
+Its user-friendly interface allows both domain experts and non-experts to take advantage of semantic web technologies. The core feature of Sextant is the ability to create thematic maps by combining geospatial and temporal information that exists in a number of heterogeneous data sources ranging from standard SPARQL endpoints, to SPARQL endpoints following the standard GeoSPARQL defined by the Open Geospatial Consortium (OGC), or well-adopted geospatial file formats, like KML, GML and GeoTIFF.
 
 # Example usage
 
