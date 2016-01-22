@@ -15,12 +15,14 @@
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Silk is an open source framework for integrating heterogeneous data sources that is based on the Linked Data paradigm. In more detail, Silk generates links between related data items within different Linked Data sources. It is also able to set RDF links from a data source to another one on the Web. It also applies data transformations to structured data sources. To perform these operations, Silk offers the declarative _Silk - Link Specification Language_ (**Silk-LSL**). With its help, developers can specify which types of RDF links should be discovered between data sources as well as which conditions data items must fulfill in order to be interlinked. These link conditions may combine various similarity metrics and can take the graph around a data item into account, which is addressed using an RDF path language. Silk accesses the data sources that should be interlinked via the SPARQL protocol and can thus be used against local as well as remote SPARQL endpoints. These link Specifications can be created through the graphical user interface of **Silk Workbench**, which has been dockerized here.
 
 # Example usage
 
-_How you can start this on the BDE platform + example implementation_
+    docker run -p 9900:8080 gpapadis84/silk
+
+Then, open your browser to localhost:9900
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+Silk uses blocking to achieve scalability. See [here](http://wifo5-03.informatik.uni-mannheim.de/bizer/pub/IseleJentzschBizer-WebDB2011.pdf) for more details. 
