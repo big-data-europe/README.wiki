@@ -20,10 +20,10 @@ Strabon is a semantic spatiotemporal RDF store. You can use it to store linked g
 
 # Example usage
 
-    docker pull gpapadis84/strabon
     docker run -p 9990:8080 gpapadis84/strabon
 
-Then, open your browser to localhost:9990/Strabon.
+Then, open your browser to:
+    localhost:9990/strabon
 
 # Scaling
 
