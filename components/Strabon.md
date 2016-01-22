@@ -27,4 +27,5 @@ Then, open your browser to localhost:9990/Strabon.
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+Strabon is currently one of the most efficient RDF stores for time-evolving geospatial data. 
+In the near future, its scalability will be further improved by adapting its query language to the MapReduce framework.
