@@ -24,7 +24,7 @@ Run the docker image as follows:
 
     docker run -it gpapadis84/geotriples bash
 
-Then, run geotriples by typing in the command line
+Then, run GeoTriples with the following command:
 
     geotriples-cmd
 
