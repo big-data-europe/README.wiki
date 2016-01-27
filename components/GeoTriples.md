@@ -20,7 +20,13 @@ mapping language to be able to deal with the specificities of geospatial data. I
 
 # Example usage
 
-It offers two functionalities for processing relational databases, shapefiles and XML files:
+Run the docker image as follows:
+    docker run -it gpapadis84/geotriples bash
+
+Then, run geotriples by typing in the command line
+    geotriples-cmd
+
+Note that GeoTriples offers two functionalities for processing relational databases, shapefiles and XML files:
 
 **Automatic generation of R2RML/RML mappings**
 - Relational Database 
