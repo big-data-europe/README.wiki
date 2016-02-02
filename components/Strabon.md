@@ -20,11 +20,25 @@ Strabon is a semantic spatiotemporal RDF store. You can use it to store linked g
 
 # Example usage
 
-    docker run -p 9990:8080 gpapadis84/strabon
+First, you have to install PostGis:
 
-Then, open your browser to:
+    docker pull panos/postgis
 
-    localhost:9990/strabon
+Then, install Strabon:
+
+    docker pull gpapadis84/strabon
+
+Set PostGis running and listening to the port 5432:
+
+    docker run -p 5432:5432 --name postgis panos/postgis
+
+Then, run Strabon and link it to PostGis:
+
+    docker run -p 9999:8080 --link postgis:postgis gpapadis84/strabon
+
+Finally, open your browser to:
+
+    localhost:9999/strabon
 
 # Scaling
 
