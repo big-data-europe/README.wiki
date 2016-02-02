@@ -1,29 +1,41 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
-
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| Website                | http://flink.apache.org/                                         |
+| Supported versions     | 0.10.1 (Hadoop 2.7)                                              |
+| Current responsible(s) | Gezim Sejdiu @ InfAI/UBO -- g.sejdiu@gmail.com                   |
+|                        | Hajira Jabeen  @ InfAI/UBO -- jabeen@informatik.uni-leipzig.de   |
+|                        | Ivan Ermilov @ InfAI -- earthquakesan@gmail.com              |
+| Docker image(s)        | bde2020/flink-base:0.10.1-hadoop2.7                              |
+|                        | bde2020/flink-master:0.10.1-hadoop2.7                            |
+|                        | bde2020/flink-worker:0.10.1-hadoop2.7                            |
+|                        | bde2020/flink-submit:0.10.1-hadoop2.7                            |
+| More info              | https://ci.apache.org/projects/flink/flink-docs-release-0.10/apis/programming_guide.html                                                            |
 |                        |                                                                  |
+
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+**Apache Flink** is an open source platform for distributed stream and batch data processing.
 
+**Flink’s core** is a [streaming dataflow engine](http://flink.apache.org/features.html#unified-stream-amp-batch-processing) that provides data distribution, communication, and fault tolerance for distributed computations over data streams.
+
+Flink includes several APIs for creating applications that use the Flink engine:
+
+* [DataSet API](http://flink.apache.org/features.html#dataset-api) for static data embedded in Java, Scala, and Python,
+* [DataStream API](http://flink.apache.org/features.html#datastream-api) for unbounded streams embedded in Java and Scala, and
+* [Table API](http://flink.apache.org/features.html#table-api) with a SQL-like expression language embedded in Java and Scala.
+
+Flink also bundles libraries for domain-specific use cases:
+
+* [Machine Learning library](http://flink.apache.org/features.html#machine-learning-library), and
+* [Gelly](http://flink.apache.org/features.html#graph-api-amp-library-gelly), a graph processing API and library.
+
+You can **integrate** Flink easily with other well-known open source systems both for [data input and output](http://flink.apache.org/features.html#deployment-and-integration) as well as [deployment](http://flink.apache.org/features.html#deployment-and-integration).
 # Example usage
 
-_How you can start this on the BDE platform + example implementation_
+Running your Flink application on top of the Flink cluster is by using a submit Docker image.
+* [Flink Submit](https://github.com/big-data-europe/docker-flink)
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+[DataSet](http://flink.apache.org/features.html#dataset-api) and [DataStream](http://flink.apache.org/features.html#datastream-api) are fault-tolerant collections of elements that can be operated on in parallel. As a consequence, Flink applications scale automatically when augmenting the number of Flink worker nodes in the cluster.
