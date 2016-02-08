@@ -7,7 +7,7 @@
 | Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | [gpapadis84/sextant](https://hub.docker.com/r/gpapadis84/sextant)                                               |
+| Docker image(s)        | [big-data-europe/docker-sextant](https://github.com/big-data-europe/docker-sextant)                                               |
 | More info              | http://www.sciencedirect.com/science/article/pii/S1570826815000864|
 |                        | http://sextant.di.uoa.gr/data/thesis.pdf                         |
 |                        |                                                                  |
