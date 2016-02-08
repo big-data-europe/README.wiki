@@ -19,6 +19,8 @@ Its user-friendly interface allows both domain experts and non-experts to take a
 
 # Example usage
 
+Run the docker image as follows:
+
     docker run -p 9999:8080 gpapadis84/sextant
 
 Then, open your browser to 
