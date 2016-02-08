@@ -7,7 +7,7 @@
 | Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | [gpapadis84/silk-workbench](https://hub.docker.com/r/gpapadis84/silk-workbench)                                        |
+| Docker image(s)        | [big-data-europe/docker-silk-workbench](https://github.com/big-data-europe/docker-silk-workbench)                                        |
 | More info              | http://silkframework.org                                         |
 |                        | http://wifo5-03.informatik.uni-mannheim.de/bizer/pub/VolzBizerGaedkeKobilarov-ISWC2009-Silk.pdf |
 |                        | http://events.linkeddata.org/ldow2009/papers/ldow2009_paper13.pdf|
@@ -19,7 +19,9 @@ Silk is an open source framework for integrating heterogeneous data sources that
 
 # Example usage
 
-    docker run -p 9000:9000 gpapadis84/silk-workbench
+Run the docker image as follows:
+
+    docker run -p 9000:9000 bde2020/docker-silk-workbench
 
 Then, open your browser to 
 
