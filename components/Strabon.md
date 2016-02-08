@@ -7,7 +7,7 @@
 | Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
 |                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | [gpapadis84/strabon](https://hub.docker.com/r/gpapadis84/strabon)                                               |
+| Docker image(s)        | [bde2020/docker-strabon](https://github.com/big-data-europe/docker-strabon)                                               |
 |                        | bde2020/spark-master:latest                                      |
 |                        | bde2020/spark-base                                               |
 | More info              | http://link.springer.com/chapter/10.1007/978-3-642-35176-1_19    |
@@ -26,7 +26,7 @@ First, you have to install PostGis:
 
 Then, install Strabon:
 
-    docker pull gpapadis84/strabon
+    docker pull bde2020/docker-strabon
 
 Set PostGis running and listening to the port 5432:
 
@@ -34,7 +34,7 @@ Set PostGis running and listening to the port 5432:
 
 Then, run Strabon and link it to PostGis:
 
-    docker run -p 9999:8080 --link postgis:postgis gpapadis84/strabon
+    docker run -p 9999:8080 --link postgis:postgis bde2020/docker-strabon
 
 Finally, open your browser to:
 
