@@ -3,7 +3,7 @@
 | Website                | http://virtuoso.openlinksw.com/                                  |
 | Supported versions     | 7.2.0                                                            |
 | Current responsible(s) | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-| Docker image(s)        | tenforce/virtuoso-v7.2.0-latest                                  |
+| Docker image(s)        | [tenforce/virtuoso-v7.2.0-latest](https://hub.docker.com/r/tenforce/virtuoso/)                                  |
 | More info              | https://github.com/openlink/virtuoso-opensource                  |
 |                        |                                                                  |
 
