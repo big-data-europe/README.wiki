@@ -1,12 +1,9 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
 | Website                | http://silkframework.org/                                        |
 | Supported versions     | 2.6.1                                                            |
 | Current responsible(s) | George Papadakis @ University of Athens -- gpapadis@di.uoa.gr    |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
 | Docker image(s)        | [big-data-europe/docker-silk-workbench](https://github.com/big-data-europe/docker-silk-workbench)                                        |
 | More info              | http://silkframework.org                                         |
 |                        | http://wifo5-03.informatik.uni-mannheim.de/bizer/pub/VolzBizerGaedkeKobilarov-ISWC2009-Silk.pdf |
