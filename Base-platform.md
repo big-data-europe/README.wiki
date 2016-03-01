@@ -16,9 +16,9 @@ An application running on the BDE platform can be seen as a pipeline consisting 
 A base Docker image offers a template implementation for a specific technology. This template can be easily extended by a programmer with his own custom implementation to solve a particular problem. Should some base technology not be supported yet, a new base image can be built. The selection of technologies that will be provided as base images mainly depends on the pilot cases that need to be implemented. An overview of the supported components can be found [[here|Components]].
 
 #Installation
-This guide describes how to install [Docker Swarm](https://docs.docker.com/swarm/) with [overlay networks](https://docs.docker.com/engine/userguide/networking/dockernetworks/#an-overlay-network) (i.e. a network spanning multiple nodes) on your cluster. The guide assumes 4 nodes are available running Ubuntu 14.04, 64-bit. For the sake of simplicity, the servers are referred as node-{1,2,3,4}.
+This guide describes how to install [Docker Swarm](https://docs.docker.com/swarm/) with [overlay networks](https://docs.docker.com/engine/userguide/networking/dockernetworks/#an-overlay-network) (i.e. a network spanning multiple nodes) on your cluster. The guide assumes 4 nodes are available running Ubuntu 14.04, 64-bit. For the sake of simplicity, the servers are referred as `node-{1,2,3,4}`.
 
-All nodes, except node-1, will be part of the swarm. Node-1 fulfills the role of Swarm manager and also runs a key-value store ([Consul](https://www.consul.io/)) to support overlay networks. If your cluster consists of more than 4 nodes, the remaining nodes will be similar to node-{2,3,4}. We will not use the [Mesos](http://mesos.apache.org/) scheduler, but the built-in Swarm scheduler.
+All nodes, except node-1, will be part of the swarm. Node-1 fulfills the role of Swarm manager and also runs a key-value store ([Consul](https://www.consul.io/)) to support overlay networks. If your cluster consists of more than 4 nodes, the remaining nodes will be similar to `node-{2,3,4}`. We will not use the [Mesos](http://mesos.apache.org/) scheduler, but the built-in Swarm scheduler.
 
 _Tip: if you use AWS boxes, make sure to use the internal IP addresses to setup overlay networks and Swarm agents and to open the appropriate ports._
 
