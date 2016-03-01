@@ -4,9 +4,9 @@
 | Supported versions     | 1.5.1 (Hadoop 2.6)                                               |
 | Current responsible(s) | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | bde2020/spark-master:1.5.1-hadoop2.6                             |
-|                        | bde2020/spark-worker:1.5.1-hadoop2.6                             |
-|                        | bde2020/spark-java-template:1.5.1-hadoop2.6                      |
+| Docker image(s)        | [bde2020/spark-master:1.5.1-hadoop2.6](https://hub.docker.com/r/bde2020/spark-master/)                             |
+|                        | [bde2020/spark-worker:1.5.1-hadoop2.6](https://hub.docker.com/r/bde2020/spark-worker/)                             |
+|                        | [bde2020/spark-java-template:1.5.1-hadoop2.6](https://hub.docker.com/r/bde2020/spark-java-template/)                      |
 | More info              | http://spark.apache.org/docs/latest/programming-guide.html       |   
 |                        |                                                                  |
 
