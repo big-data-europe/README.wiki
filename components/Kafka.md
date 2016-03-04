@@ -2,19 +2,13 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
+| Website                | _https://kafka.apache.org/090/documentation.html/_                                            |
+| Supported versions     | KafkaClient: 0.9.0.1                                             |
+|                        | Scala: 2.11                                                      |
 | Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
-|                        |                                                                  |
+|                        | Jürgen Jakobitsch @ SWC -- j.jakobitsch@semantic-web.at          |
+| Docker image(s)        | bde2020/docker-kafka:latest                                      |
+|                        | bde2020/docker-kafkasail:latest (Example App)                    |
 
 # Short description
 
