@@ -5,8 +5,7 @@
 | Website                | _https://kafka.apache.org/090/documentation.html/_                                            |
 | Supported versions     | KafkaClient: 0.9.0.1                                             |
 |                        | Scala: 2.11                                                      |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Jürgen Jakobitsch @ SWC -- j.jakobitsch@semantic-web.at          |
+| Current responsible(s) | Jürgen Jakobitsch @ SWC -- j.jakobitsch@semantic-web.at          |
 | Docker image(s)        | bde2020/docker-kafka:latest                                      |
 |                        | bde2020/docker-kafkasail:latest (Example App)                    |
 
