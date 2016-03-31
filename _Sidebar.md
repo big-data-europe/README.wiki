@@ -1,5 +1,6 @@
 #### [[Home]]
-#### [[Base platform]]
+#### [[BDE platform]]
+#### [[Installation]]
 #### [[Components]]
 * Computational frameworks
  * [[Flink]]
