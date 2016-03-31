@@ -1,0 +1,77 @@
+This guide describes how to install [Docker Swarm](https://docs.docker.com/swarm/) with [overlay networks](https://docs.docker.com/engine/userguide/networking/dockernetworks/#an-overlay-network) (i.e. a network spanning multiple nodes) on your cluster. The guide assumes 4 nodes are available running Ubuntu 14.04, 64-bit. For the sake of simplicity, the servers are referred as `node-{1,2,3,4}`.
+
+All nodes, except `node-1`, will be part of the swarm. `Node-1` fulfills the role of primary Swarm manager and also runs a key-value store ([Consul](https://www.consul.io/)) to support overlay networks. If your cluster consists of more than 4 nodes, the remaining nodes will be similar to `node-{2,3,4}`. We will not use the [Mesos](http://mesos.apache.org/) scheduler, but the built-in Swarm scheduler.
+
+_Tip: if you use AWS boxes, make sure to use the internal IP addresses to setup overlay networks and Swarm agents and to open the appropriate ports._
+
+### Install Docker >=1.9
+
+Upgrade kernel to >3.16 on each of the machines
+```
+$ sudo apt-get update
+$ sudo apt-get install linux-image-generic-lts-vivid linux-headers-generic-lts-vivid
+$ sudo reboot
+$ uname -a
+```
+
+Install Docker >=1.9 on each of the machines
+```
+$ sudo apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys 58118E89F3A912897C070ADBF76221572C52609D
+$ sudo nano /etc/apt/sources.list.d/docker.list
+```
+
+Add the following line to the file and save:
+```
+deb https://apt.dockerproject.org/repo ubuntu-trusty main
+```
+
+Update packages and install Docker
+```
+$ sudo apt-get update
+$ sudo apt-get install linux-image-extra-$(uname -r)
+$ sudo apt-get install docker-engine
+```
+
+### Enable overlay networks
+
+Start consul key-value store on `node-1`
+```
+$ sudo docker run -d -p 8500:8500 -h consul --name consul progrium/consul -server -bootstrap
+```
+
+Update the Docker daemon options on each machine that will be part of the swarm (`node-2`, `node-3`, `node-4`). Open the file.
+```
+$ nano /etc/default/docker
+```
+
+Add the following line to the file and save. Note: replace `{node-1}` and `{node-x}` with the correct IP addresses.
+```
+DOCKER_OPTS="-H tcp://0.0.0.0:2375 -H unix:///var/run/docker.sock --cluster-store=consul://{node-1}:8500 --cluster-advertise={node-x}:2375”
+```
+
+Restart the Docker daemon
+```
+$ sudo service docker restart
+```
+
+### Setup Docker Swarm
+Start a Swarm Agent container on each node that will join the swarm. So in our case, after this step, a container will be running on `node-2`, `node-3` and `node-4`. Note: replace `{node-1}` and `{node-x}` with the correct IP addresses. The name of the Docker container doesn't matter as long as it is unique.
+
+```
+$ sudo docker run --name {node-x} -d swarm join --advertise={node-x}:2375 consul://{node-1}:8500
+```
+
+Start the primary Swarm manager on `node-1`
+``` 
+$ sudo docker run --name swarm-manager-1 -d -p 4000:4000 swarm manage -H :4000 --replication --advertise {node-1}:4000 consul://{node-1}:8500
+```
+
+Start a secondary Swarm manager on `node-2`
+```
+$ sudo docker run --name swarm-manager-2 -d -p 4000:4000 swarm manage -H :4000 --replication --advertise {node-2}:4000 consul://{node-1}:8500
+```
+
+Validate the setup. The Docker info command should list each node in the swarm.
+```
+$ sudo docker run -H tcp://{node-1}:4000 info
+```
