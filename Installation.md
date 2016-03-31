@@ -1,4 +1,10 @@
-This guide describes how to install the BDE platform including [Docker Swarm](https://docs.docker.com/swarm/) with [overlay networks](https://docs.docker.com/engine/userguide/networking/dockernetworks/#an-overlay-network) (i.e. a network spanning multiple nodes) on your cluster. The guide assumes 4 nodes are available running Ubuntu 14.04, 64-bit. For the sake of simplicity, the servers are referred as `node-{1,2,3,4}`.
+This guide describes how to install the BDE platform including [Docker Swarm](https://docs.docker.com/swarm/) with [overlay networks](https://docs.docker.com/engine/userguide/networking/dockernetworks/#an-overlay-network) (i.e. a network spanning multiple nodes) on your cluster. The installation will result in the following setup of your cluster:
+
+![BDE Platform Installation](http://i.imgsafe.org/12dae47.png)
+
+Each node in the cluster runs a Docker daemon. One node will serve as Swarm manager. This is the main entry point for the Docker Client to run applications on the cluster. All the other nodes are part of the swarm. They each run a Swarm agent and can communicate via overlay networks. The manager node will also run a Consul key-value store for the bookkeeping of the nodes and networks in the swarm. 
+
+The guide assumes 4 nodes are available running Ubuntu 14.04, 64-bit. For the sake of simplicity, the servers are referred as `node-{1,2,3,4}`.
 
 All nodes, except `node-1`, will be part of the swarm. `Node-1` fulfills the role of primary Swarm manager and also runs a key-value store ([Consul](https://www.consul.io/)) to support overlay networks. If your cluster consists of more than 4 nodes, the remaining nodes will be similar to `node-{2,3,4}`. We will not use the [Mesos](http://mesos.apache.org/) scheduler, but the built-in Swarm scheduler.
 
