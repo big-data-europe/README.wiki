@@ -12,7 +12,7 @@ _Tip: if you use AWS boxes, make sure to use the internal IP addresses to setup 
 
 ### Install Docker >=1.9
 
-Upgrade kernel to >3.16 on each of the machines
+Upgrade kernel to >3.19.0-50 on each of the machines
 ```
 $ sudo apt-get update
 $ sudo apt-get install linux-image-generic-lts-vivid linux-headers-generic-lts-vivid
