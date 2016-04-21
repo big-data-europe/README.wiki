@@ -1,6 +1,9 @@
 #### [[Home]]
 #### [[BDE platform]]
 #### [[Installation]]
+* [Manual installation](Manual-installation)
+* [Docker Machine](Installation-with-Docker-Machine)
+
 #### [[Components]]
 * Computational frameworks
  * [[Flink]]
