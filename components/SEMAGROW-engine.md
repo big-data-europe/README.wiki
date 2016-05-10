@@ -1,29 +1,19 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
-
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
-|                        |                                                                  |
+| Website                | http://semagrow.github.io/                                       |
+| Supported versions     | 1.4.1                                                            |
+| Current responsible(s) | Yiannis Mouchakis @ NCSR-D -- gmouchakis@iit.demokritos.gr       |
+| Docker image(s)        | semagrow/semagrow                                                |
+| More info              | https://github.com/semagrow/semagrow                             |
 
 # Short description
+Semagrow is a Query Federation engine that is both algorithmically sophisticated and well-engineered and has been shown to outperform all other federated querying engines on both standard benchmarks and our own use cases.
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Semagrow allows combining, cross-indexing and, in general, making the best out of all public data, regardless of their size, update rate, and schema: Semagrow offers a single SPARQL endpoint that serves data from remote data sources and that hides from client applications heterogeneity in both form (federating non-SPARQL endpoints) and meaning (transparently mapping queries and query results between vocabularies).
 
+The Semagrow query planner exploits metadata about the nodes of the federation to optimize query execution. Semagrow allows full flexibility on the level of detail of this metadata, and exhibits pay-as-you-go behaviour where robustness to lack of detail and accuracy of the metadata is matched with the quality of the optimization in the presence of detailed and accurate metadata.
 # Example usage
-
-_How you can start this on the BDE platform + example implementation_
+Instructions on how to use SemaGrow docker can be found at https://github.com/semagrow/docker-semagrow
 
 # Scaling
-
-_Describe in short what our options are for scaling this component_
+To add a new node to the SemaGrow federation follow the instructions at http://semagrow.github.io/configuration/
