@@ -2,28 +2,21 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
-|                        |                                                                  |
+| Website                | http://4store.org/                                            |
+| Supported versions     | 1.1.6          |
+| Current responsible(s) | Yiannis Mouchakis @ NCSR-D -- gmouchakis@iit.demokritos.gr                          |
+| Docker image(s)        | bde2020/4store                                          |
+|                        | bde2020/4store-master                                      |
+| More info              | https://github.com/garlik/4store                                      |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+4store is a database storage and query engine that holds RDF data. It supports both single node and cluster deployment. 4store is available under the GNU General Public Licence, version 3.
 
 # Example usage
 
-_How you can start this on the BDE platform + example implementation_
+Examples on how to deploy and use 4store docker can be found at https://hub.docker.com/r/bde2020/4store/
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+Examples on how to scale up a 4store docker cluster can be found at https://hub.docker.com/r/bde2020/4store/
