@@ -2,28 +2,20 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| Website                | http://cassandra.apache.org/                                            |
+| Supported versions     | 2.2.4
+| Current responsible(s) | Yiannis Mouchakis @ NCSR-D -- gmouchakis@iit.demokritos.gr                          |
+| Docker image(s)        | cassandra:2.2.4                                          |
+| More info              | http://docs.datastax.com/en/cassandra/2.0/cassandra/gettingStartedCassandraIntro.html                                      |
+|                        | https://github.com/apache/cassandra                             |
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Apache Cassandra is a free and open-source distributed database management system designed to handle large amounts of data across many commodity servers, providing high availability with no single point of failure. Cassandra offers robust support for clusters spanning multiple datacenters, with asynchronous masterless replication allowing low latency operations for all clients.
 
 # Example usage
-
-_How you can start this on the BDE platform + example implementation_
+Examples on how to deploy and use Cassandra can me found at https://hub.docker.com/_/cassandra/
 
 # Scaling
-
-_Describe in short what our options are for scaling this component_
+Info on how to scale up Cassandra can be found at https://hub.docker.com/_/cassandra/
