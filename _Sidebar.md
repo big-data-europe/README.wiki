@@ -19,6 +19,7 @@
  * [[Redis]]
  * [[ScyllaDB]]
  * [[Virtuoso]]
+ * [[4store]]
 
 * Data acquisition
  * [[Flume]]
