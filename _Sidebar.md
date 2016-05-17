@@ -20,6 +20,7 @@
  * [[ScyllaDB]]
  * [[Virtuoso]]
  * [[4store]]
+ * [[PostGIS]]
 
 * Data acquisition
  * [[Flume]]
