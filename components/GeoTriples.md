@@ -22,7 +22,7 @@ mapping language to be able to deal with the specificities of geospatial data. I
 
 Run the docker image as follows:
 
-    docker run -it bde2020/docker-geotriples bash
+    docker run -it bde2020/geotriples bash
 
 Then, in the command line that appears, you can run GeoTriples with the following command:
 
