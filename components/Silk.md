@@ -18,7 +18,7 @@ Silk is an open source framework for integrating heterogeneous data sources that
 
 Run the docker image as follows:
 
-    docker run -p 9000:9000 bde2020/docker-silk-workbench
+    docker run -p 9000:9000 bde2020/silk-workbench
 
 Then, open your browser to 
 
