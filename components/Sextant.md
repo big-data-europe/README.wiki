@@ -18,7 +18,7 @@ Its user-friendly interface allows both domain experts and non-experts to take a
 
 Run the docker image as follows:
 
-    docker run -p 9999:8080 bde2020/docker-sextant
+    docker run -p 9999:8080 bde2020/sextant
 
 Then, open your browser to 
 
