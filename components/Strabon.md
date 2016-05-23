@@ -21,7 +21,7 @@ First, you have to install PostGis:
 
 Then, install Strabon:
 
-    docker pull bde2020/docker-strabon
+    docker pull bde2020/strabon
 
 Set PostGis running and listening to the port 5432:
 
@@ -29,7 +29,7 @@ Set PostGis running and listening to the port 5432:
 
 Then, run Strabon and link it to PostGis:
 
-    docker run -p 9999:8080 --link postgis:postgis bde2020/docker-strabon
+    docker run -p 9999:8080 --link postgis:postgis bde2020/strabon
 
 Finally, open your browser to:
 
