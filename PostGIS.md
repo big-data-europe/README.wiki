@@ -13,7 +13,13 @@ PostGIS is an open source software program that adds support for geographic obje
 
 # Example usage
 
-Examples on how to deploy and use Cassandra can me found at https://hub.docker.com/r/bde2020/postgis/
+To run the PostGIS container issue
+
+    docker run --name postgis -p 5432:5432 bde2020/postgis
+
+To keep data in a host directory run it as 
+
+    docker run --name postgis -p 5432:5432 -v /path/to/data:/var/lib/postgresql/9.4/main bde2020/postgis
 
 # Scaling
 
