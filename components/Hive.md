@@ -1,29 +1,19 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
-
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
-|                        |                                                                  |
+| Website                | https://hive.apache.org/                                            |
+| Supported versions     | 2.0.0          |
+| Current responsible(s) | Yiannis Mouchakis @ NCSR-D -- gmouchakis@iit.demokritos.gr                          |
+| Docker image(s)        | bde2020/hive                                          |
+| More info              | https://github.com/apache/hive.git                                      |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+The Apache Hive ™ data warehouse software facilitates reading, writing, and managing large datasets residing in distributed storage using SQL. Structure can be projected onto data already in storage. A command line tool and JDBC driver are provided to connect users to Hive.
 
 # Example usage
 
-_How you can start this on the BDE platform + example implementation_
+Examples on how to deploy and use 4store docker can be found at https://hub.docker.com/r/bde2020/hive/
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+In order to scale up Hive you must add more Hadoop nodes. For more info see https://hub.docker.com/r/bde2020/hive/
