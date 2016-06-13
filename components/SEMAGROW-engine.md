@@ -13,7 +13,7 @@ Semagrow allows combining, cross-indexing and, in general, making the best out o
 
 The Semagrow query planner exploits metadata about the nodes of the federation to optimize query execution. Semagrow allows full flexibility on the level of detail of this metadata, and exhibits pay-as-you-go behaviour where robustness to lack of detail and accuracy of the metadata is matched with the quality of the optimization in the presence of detailed and accurate metadata.
 # Example usage
-To run it  semagrow issue
+To run Semagrow issue
 
     docker run -p <host_port>:8080 semagrow/semagrow
 
