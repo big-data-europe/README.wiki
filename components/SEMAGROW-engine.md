@@ -21,11 +21,11 @@ Then you can access it from
 
     http://localhost:<host_port>/SemaGrow/
 
-SemaGrow configuration files are located at
+Semagrow configuration files are located at
 
     /etc/default/semagrow
 
-to add external configuration files run semagrow as
+to add external configuration files run Semagrow as
 
     docker run -p <host_port>:8080 -v <local_dir>:/etc/default/semagrow semagrow/semagrow
 
