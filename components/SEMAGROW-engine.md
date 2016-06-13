@@ -13,7 +13,21 @@ Semagrow allows combining, cross-indexing and, in general, making the best out o
 
 The Semagrow query planner exploits metadata about the nodes of the federation to optimize query execution. Semagrow allows full flexibility on the level of detail of this metadata, and exhibits pay-as-you-go behaviour where robustness to lack of detail and accuracy of the metadata is matched with the quality of the optimization in the presence of detailed and accurate metadata.
 # Example usage
-Instructions on how to use Semagrow docker can be found at https://github.com/semagrow/docker-semagrow
+To run it  semagrow issue
+
+    docker run -p <host_port>:8080 semagrow/semagrow
+
+Then you can access it from 
+
+    http://localhost:<host_port>/SemaGrow/
+
+SemaGrow configuration files are located at
+
+    /etc/default/semagrow
+
+to add external configuration files run semagrow as
+
+    docker run -p <host_port>:8080 -v <local_dir>:/etc/default/semagrow semagrow/semagrow
 
 # Scaling
 To add a new node to the Semagrow federation follow the instructions at http://semagrow.github.io/configuration/
