@@ -43,4 +43,5 @@ Then deploy the cluster with
 
 # Scaling
 
-In order to scale up Hive you must add more Hadoop nodes. For more info see https://hub.docker.com/r/bde2020/hive/
+In order to scale up Hive you must add more Hadoop nodes. For more info see on how to add more nodes see https://github.com/big-data-europe/docker-hadoop. You can also edit the docker-compose.yml file and add more nodes there.
+
