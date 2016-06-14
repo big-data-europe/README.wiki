@@ -5,10 +5,10 @@
 | Current responsible(s) | Gezim Sejdiu @ InfAI/UBO -- g.sejdiu@gmail.com                   |
 |                        | Hajira Jabeen  @ InfAI/UBO -- jabeen@informatik.uni-leipzig.de   |
 |                        | Ivan Ermilov @ InfAI -- earthquakesan@gmail.com              |
-| Docker image(s)        | bde2020/flink-base:0.10.1-hadoop2.7                              |
-|                        | bde2020/flink-master:0.10.1-hadoop2.7                            |
-|                        | bde2020/flink-worker:0.10.1-hadoop2.7                            |
-|                        | bde2020/flink-submit:0.10.1-hadoop2.7                            |
+| Docker image(s)        | [bde2020/flink-master:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-master/)                              |
+|                        | [bde2020/flink-worker:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-worker/)                           |
+|                        | [bde2020/flink-submit:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-submit/)                           |
+|                        | [bde2020/flink-maven-template:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-maven-template/)                            |
 | More info              | https://ci.apache.org/projects/flink/flink-docs-release-0.10/apis/programming_guide.html                                                            |
 |                        |                                                                  |
 
