@@ -31,10 +31,10 @@ Flink also bundles libraries for domain-specific use cases:
 * [Gelly](http://flink.apache.org/features.html#graph-api-amp-library-gelly), a graph processing API and library.
 
 You can **integrate** Flink easily with other well-known open source systems both for [data input and output](http://flink.apache.org/features.html#deployment-and-integration) as well as [deployment](http://flink.apache.org/features.html#deployment-and-integration).
-# Example usage
 
-Running your Flink application on top of the Flink cluster is by using a submit Docker image.
-* [Flink Submit](https://github.com/big-data-europe/docker-flink)
+# Example usage
+Building and running your Flink application on top of the Flink cluster can be done by extending a template Docker image. Check the template's README for further documentation.
+* [Maven template](https://github.com/big-data-europe/docker-flink/tree/master/template/maven)
 
 # Scaling
 
