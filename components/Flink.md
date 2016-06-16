@@ -3,8 +3,8 @@
 | Website                | http://flink.apache.org/                                         |
 | Supported versions     | 0.10.1 (Hadoop 2.7)                                              |
 | Current responsible(s) | Gezim Sejdiu @ InfAI/UBO -- g.sejdiu@gmail.com                   |
-|                        | Hajira Jabeen  @ InfAI/UBO -- jabeen@informatik.uni-leipzig.de   |
-|                        | Ivan Ermilov @ InfAI -- earthquakesan@gmail.com              |
+|                        | Hajira Jabeen  @ InfAI/UBO -- jabeen@cs.uni-.bonn.de             |
+|                        | Ivan Ermilov @ InfAI -- earthquakesan@gmail.com                  |
 | Docker image(s)        | [bde2020/flink-master:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-master/)                              |
 |                        | [bde2020/flink-worker:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-worker/)                           |
 |                        | [bde2020/flink-submit:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-submit/)                           |
