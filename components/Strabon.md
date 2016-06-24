@@ -17,7 +17,7 @@ Strabon is a semantic spatiotemporal RDF store. You can use it to store linked g
 
 First, you have to install PostGis:
 
-    docker pull panos/postgis
+    docker pull bde2020/postgis
 
 Then, install Strabon:
 
@@ -25,7 +25,7 @@ Then, install Strabon:
 
 Set PostGis running and listening to the port 5432:
 
-    docker run -p 5432:5432 --name postgis panos/postgis
+    docker run -p 5432:5432 --name postgis bde2020/postgis
 
 Then, run Strabon and link it to PostGis:
 
@@ -34,6 +34,8 @@ Then, run Strabon and link it to PostGis:
 Finally, open your browser to:
 
     localhost:9999/strabon
+
+To ingest data into Strabon using the UI, the default credentials are "endpoint"/"3ndpo1nt".
 
 # Scaling
 
