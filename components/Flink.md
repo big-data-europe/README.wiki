@@ -4,7 +4,7 @@
 | Supported versions     | 0.10.1 (Hadoop 2.7)                                              |
 | Current responsible(s) | Gezim Sejdiu @ UBO -- g.sejdiu@gmail.com                   |
 |                        | Hajira Jabeen  @ UBO -- hajirajabeen@gmail.com           |
-|                        | Ivan Ermilov @ InfAI -- earthquakesan@gmail.com                  |
+|                        | Ivan Ermilov @ InfAI -- ivan.s.ermilov@gmail.com                  |
 | Docker image(s)        | [bde2020/flink-master:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-master/)                              |
 |                        | [bde2020/flink-worker:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-worker/)                           |
 |                        | [bde2020/flink-submit:0.10.1-hadoop2.7](https://hub.docker.com/r/bde2020/flink-submit/)                           |
