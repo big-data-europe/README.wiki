@@ -14,7 +14,6 @@ In order to encourage technology reuse and to facilitate the development of a co
 * [[Hive]]
 * [[MongoDB]]
 * [[Redis]]
-* [[ScyllaDB]]
 * [[Virtuoso]]
 
 ### Data acquisition
@@ -39,6 +38,5 @@ In order to encourage technology reuse and to facilitate the development of a co
 * [[Limes]]
 * [[SEMAGROW engine]]
 * [[Sextant]]
-* [[Silk]]
 * [[Strabon]]
 * [[UnifiedViews]]
