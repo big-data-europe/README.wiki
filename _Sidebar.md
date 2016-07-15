@@ -39,6 +39,7 @@
  * [[EDCAT]]
  * [[FOX]]
  * [[GeoTriples]]
+ * [[Silk]]
  * [[Limes]]
  * [[SEMAGROW engine]]
  * [[Sextant]]
