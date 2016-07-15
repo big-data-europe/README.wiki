@@ -36,6 +36,7 @@ In order to encourage technology reuse and to facilitate the development of a co
 * [[FOX]]
 * [[GeoTriples]]
 * [[Limes]]
+* [[Silk]]
 * [[SEMAGROW engine]]
 * [[Sextant]]
 * [[Strabon]]
