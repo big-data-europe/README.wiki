@@ -11,6 +11,8 @@
  * [[Storm]]
 
 * Data storage
+ * [[Hadoop]]
+ * [[Hue HDFS File Browser]]
  * [[Cassandra]]
  * [[CouchDB]]
  * [[HBase]]
