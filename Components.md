@@ -28,6 +28,9 @@ In order to encourage technology reuse and to facilitate the development of a co
 * [[Elasticsearch]]
 * [[Solr]]
 
+### Distributed Key/Value Stores
+* [[Zookeeper]]
+
 ### Semantic components
 * [[DEER]]
 * [[EDCAT]]
