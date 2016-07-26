@@ -1,2 +1,2 @@
-Make a list of all the components and their corresponding Docker images that are required by the pilot case. One component (e.g. Spark) might correspond to multiple Docker images (e.g. Spark Master, Spark worker, Spark Map Reduce algorithm). Make sure each of the required Docker images is available for download on DockerHub. 
-Each Docker image should preferably have a tag to be used instead of using 'latest' (e.g. bde2020/spark-master:1.5.1-hadoop2.6)
+Make a list of all the components and their corresponding Docker images that are required by the pilot case. One component (e.g. Spark) might correspond to multiple Docker images (e.g. Spark Master, Spark worker, Spark Map Reduce algorithm).    
+Make sure each of the required Docker images is available for download on DockerHub. Each Docker image should preferably have a tag to be used instead of using 'latest' (e.g. bde2020/spark-master:1.5.1-hadoop2.6)
