@@ -11,8 +11,8 @@ Based on these dependencies construct a pipeline flow. The flow determines the o
 
 You can configure your pipeline flow using the Pipeline Builder application. This application can run on your local machine. It must not run on the BDE platform. The application can be easily started using Docker Compose by executing the following commands:
 
-`git clone https://github.com/big-data-europe/app-pipeline-builder.git`
-`cd app-pipeline-builder`
-`docker-compose up -d`
+`git clone https://github.com/big-data-europe/app-pipeline-builder.git    
+cd app-pipeline-builder    
+docker-compose up -d`    
 
 The application should now be available at http://localhost:80.
