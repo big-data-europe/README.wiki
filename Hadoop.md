@@ -1,29 +1,27 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
-
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
+| Website                | _http://hadoop.apache.org/_                                      |
+| Supported versions     | _2.7.1_                                                          |
 |                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
+| Current responsible(s) | _Ivan Ermilov @ InfAI -- iermilov@informatik.uni-leipzig.de_     |
 | Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+|                        | bde2020/hadoop-base:1.0.0-hadoop2.7.1                            |
+|                        | bde2020/hadoop-namenode:1.0.0-hadoop2.7.1                        |
+|                        | bde2020/hadoop-datanode:1.0.0-hadoop2.7.1                        |
+|                        | bde2020/hadoop-resourcemanager:1.0.0-hadoop2.7.1                 |
+|                        | bde2020/hadoop-historyserver:1.0.0-hadoop2.7.1                   |
+|                        | bde2020/hadoop-nodemanager:1.0.0-hadoop2.7.1                     |
+| More info              | _https://github.com/big-data-europe/docker-hadoop_               |
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Hadoop is an open-source software framework for storing data and running applications on clusters of commodity hardware. It provides massive storage for any kind of data, enormous processing power and the ability to handle virtually limitless concurrent tasks or jobs.
 
 # Example usage
 
-_How you can start this on the BDE platform + example implementation_
+To deploy an example HDFS cluster please refer to instructions on [github repo](https://github.com/big-data-europe/docker-hadoop)
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+Hadoop datanodes can be scaled by deploying hadoop-datanode docker containers on docker swarm nodes.
