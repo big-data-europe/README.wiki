@@ -15,7 +15,6 @@
  * [[Hue HDFS File Browser]]
  * [[Cassandra]]
  * [[CouchDB]]
- * [[HBase]]
  * [[Hive]]
  * [[MongoDB]]
  * [[Redis]]
