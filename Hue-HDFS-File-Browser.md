@@ -14,7 +14,7 @@ WebHDFS file browser with Web graphical user interface.
 
 # Example usage
 
-The details on how to integrate HDFS file browser with existing Hadoop installation are listed on [github wiki](https://github.com/big-data-europe/docker-hdfs-filebrowser). For deploying Filebrowser with Hadoop together inside docker containers refer to [hadoop-spark-workbench repo](https://github.com/big-data-europe/docker-hadoop-spark-workbench)
+The details on how to integrate HDFS file browser with existing Hadoop installation are listed on [github wiki](https://github.com/big-data-europe/docker-hdfs-filebrowser). For deploying Filebrowser with Hadoop together inside docker containers refer to [hadoop-spark-workbench repo](https://github.com/big-data-europe/docker-hadoop-spark-workbench).
 
 # Scaling
 
