@@ -1,4 +1,4 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
+***The customization of RabbitMQ docker for BDE is currently under production. It will be made available soon !***
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
