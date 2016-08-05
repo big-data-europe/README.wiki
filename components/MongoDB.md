@@ -1,1 +1,1 @@
-*** The customization of MongoDB for BDE is currently in progress. It will be made available soon ! ***
+***The customization of MongoDB for BDE is currently in progress. It will be made available soon !***
