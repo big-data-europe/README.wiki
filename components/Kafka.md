@@ -8,7 +8,7 @@
 | Current responsible(s) | Jürgen Jakobitsch @ SWC -- j.jakobitsch@semantic-web.at          |
 | Docker image(s)        | bde2020/kafka:latest                                             |
 |                        | bde2020/docker-kafkasail:latest (Example App)                    |
-| More info              | _http://kafka.apache.org/documentation.html#introduction         |
+| More info              | _http://kafka.apache.org/documentation.html#introduction_        |
 
 # Short description
 
