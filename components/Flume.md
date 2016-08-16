@@ -6,7 +6,6 @@
 | Supported versions     | Apache Flume 1.6.0                                               |
 |                        | Apache Zookeeper 3.4.6                                           |
 | Current responsible(s) | Jürgen Jakobitsch @ SWC -- j.jakobitsch@semantic-web.at          |
-
 | Docker image(s)        | bde2020/flume:latest                                             |
 | More info              | _https://flume.apache.org/FlumeUserGuide.html_                   |
 |                        | _https://flume.apache.org/FlumeDeveloperGuide.html_              |
