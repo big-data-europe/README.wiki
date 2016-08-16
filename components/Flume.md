@@ -2,23 +2,21 @@
 
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| Website                | _https://flume.apache.org/_                                      |
+| Supported versions     | Apache Flume 1.6.0                                               |
+|                        | Apache Zookeeper 3.4.6                                           |
+| Current responsible(s) | Jürgen Jakobitsch @ SWC -- j.jakobitsch@semantic-web.at          |
+
+| Docker image(s)        | bde2020/flume:latest                                             |
+| More info              | _https://flume.apache.org/FlumeUserGuide.html_                   |
+|                        | _https://flume.apache.org/FlumeDeveloperGuide.html_              |
+|                        | _https://flume.apache.org/releases/content/1.6.0/apidocs/_       |
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+Apache Flume is a distributed data acquisition framework used to collect and move or redistribute large amount of data. It is based on pipelines that consist of a source, a channel and a sink. Setup of such
+pipelines are done with simple key value configuration files, either from the filesystem or stored in an Apache Zookeeper node. Multiple sources, channels and sinks are already available in the default distribution. Those components can be found along with their corresponding documentation and configuration in Apache Flume's User Guide mentioned above.
 
 # Example usage
 
