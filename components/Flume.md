@@ -40,8 +40,8 @@ Notes on flume-startup.json
 * In case a "chroot" is used in Apache Zookeeper using Apache Flume's -p option it must start with a slash.
 * In case the -z option is used flume-bin.py will upload the contents the flume configuration file to a zookeeper node with the name specified by the --name option.
 * Important note on the naming convention: the value for the --name option for the startup command, the file name of the flume configuration (added to /config) and the name of the agent inside said flume configuration must be the same, when zookeeper is used.
-
+* In case additional java libraries for the defined Apache Flume Pipeline are required, it is necessary to include those libraries in the extension of this docker image and add them to an arbitrary path. This path must then be given as an option in flume-startup.json using the --plugins-path option. See the UserGuide for more details about using plugins.
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+In principal scaling is simply done by running multiple instances of one and the same agent. It is however important to note that to overcome duplicate work (e.g. running a query on the source for the same results) this also must be supported by the defined Apache Flume Source.
