@@ -4,7 +4,7 @@
 | :--------------------- | ---------------------------------------------------------------- |
 | Website                | _https://flume.apache.org/_                                      |
 | Supported versions     | Apache Flume 1.6.0                                               |
-|                        | Apache Zookeeper 3.4.6                                           |
+|                        | Apache Zookeeper 3.5.2-alpha                                     |
 | Current responsible(s) | Jürgen Jakobitsch @ SWC -- j.jakobitsch@semantic-web.at          |
 | Docker image(s)        | bde2020/flume:latest                                             |
 | More info              | _https://flume.apache.org/FlumeUserGuide.html_                   |
@@ -19,7 +19,25 @@ pipelines are done with simple key value configuration files, either from the fi
 
 # Example usage
 
-_How you can start this on the BDE platform + example implementation_
+To include this docker image into an arbitrary BDE pipeline, it is necessary to extend the bde2020/flume image, adding a flume-startup.json and flume configuration to the /config directory. The flume-startup.json file contains the startup command and options for flume in json format, an example is given below
+```bash
+[
+  {
+    "bash":"/app/bin/flume-ng",
+    "agent":"",
+    "--name":"$FLUME_AGENT",
+    "--conf":"/config/",
+    "-z":"192.168.88.219:2181,192.168.88.220:2181",
+    "-p":"/flume"
+  }
+]
+```
+Notes on flume-startup.json
+* The included flume-bin.py will read the command in order and issue the resulting command.
+* First key value pair must be "bash" and "/app/bin/flume-ng" (or another binary from the flume bin directory)
+* It is possible to include environmental variables in flume-startup.json, flume-bin.py will retrieve any value starting with "$" from the environment.
+* All other options are dependent on how flume needs to be started. Requirements for certain options derive from the flume-ng binary. Check out FlumeUserGuide (above) to learn more.
+* In case a "chroot" is used in Apache Zookeeper using Apache Flume's -p option it must start with a slash.
 
 # Scaling
 
