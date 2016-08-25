@@ -59,6 +59,7 @@ _To make use of Apache Solr distributed cloud features it is highly recommended 
    * issue the corresponding curl command
    * be dependent of the above extension of the bde2020/solr image
 see the Collections API's documentation for available commands: https://cwiki.apache.org/confluence/display/solr/Collections+API
+
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+_Scaling distributed indexes can be achieved by creating cloud collections that are replicated and sharded amongst multiple server, for more information on scaling please refer to Apache Solr's documentation on said topic_
