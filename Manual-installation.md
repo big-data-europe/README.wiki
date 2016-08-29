@@ -52,7 +52,7 @@ $ nano /etc/default/docker
 
 Add the following line to the file and save. Note: replace `{node-1}` and `{node-x}` with the correct IP addresses.
 ```bash
-DOCKER_OPTS="-H tcp://0.0.0.0:2375 -H unix:///var/run/docker.sock --cluster-store=consul://{node-1}:8500 --cluster-advertise={node-x}:2375”
+DOCKER_OPTS="-H tcp://0.0.0.0:2375 -H unix:///var/run/docker.sock --cluster-store=consul://{node-1}:8500 --cluster-advertise={node-x}:2375"
 ```
 
 Restart the Docker daemon
