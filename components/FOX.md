@@ -1,29 +1,38 @@
-***DRAFT STATUS, WILL BE FILLED IN WHEN THIS COMPONENT BECOMES SUPPORTED***
-
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
-| Website                | _http://example.com/_                                            |
-| Supported versions     | _majorVersion.minorVersion, majorVersion.minorVersion_           |
-|                        | 3.12, 5.18                                                       |
-| Current responsible(s) | _FirstName LastName @ Company -- email_                          |
-|                        | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
-|                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | _organization/name:tag_                                          |
-|                        | bde2020/spark-master:latest                                      |
-|                        | bde2020/spark-base                                               |
-| More info              | _http://example.com/manual_                                      |
-|                        | http://virtuoso.openlinksw.com/                                  |
-|                        | http://www.w3.org/TR/sparql11-query/                             |
+| Website                | http://aksw.org/Projects/FOX.html                                |
+| Supported versions     | v2.2.2                                                           |
+| Current responsible(s) | Ivan Ermilov @ InfAI -- iermilov@informatik.uni-leipzig.de       |
+| Docker image(s)        | bde2020/fox:latest                                               |
+| More info              | http://aksw.org/Projects/FOX.html                                |
+|                        | https://github.com/AKSW/fox                                      |
+|                        | https://github.com/big-data-europe/docker-fox                    |
 |                        |                                                                  |
 
 # Short description
 
-_Between one and five paragraphs describing what this component does, and why you want to use it_
+FOX is a framework that integrates the Linked Data Cloud and makes use of the diversity of NLP algorithms to extract RDF triples of high accuracy out of NL. In its current version, it integrates and merges the results of Named Entity Recognition tools.
 
 # Example usage
+You can run the following docker-compose.yml definition:
+```
+version: '2'
 
-_How you can start this on the BDE platform + example implementation_
+services:
+  fox:
+    image: bde2020/fox:latest
+    environment:
+      - XMX=8G
+      - LNG=en
+    ports:
+      - "4444:4444"
+```
+Using the command:
+```
+docker-compose up -d
+```
+For more details see [docker-fox github repo](https://github.com/big-data-europe/docker-fox)
 
 # Scaling
 
-_Describe in short what our options are for scaling this component_
+TODO: Scaling using HAProxy
