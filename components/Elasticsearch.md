@@ -10,7 +10,7 @@
 
 # Short description
 
-_Elasticsearch is a distributed, RESTful search and analytics engine capable of solving a growing number of use cases.Features include:
+Elasticsearch is a distributed, RESTful search and analytics engine capable of solving a growing number of use cases.Features include:
 * Distributed and Highly Available Search Engine.
 ** Each index is fully sharded with a configurable number of shards.
 ** Each shard can have one or more replicas.
@@ -33,11 +33,11 @@ _Elasticsearch is a distributed, RESTful search and analytics engine capable of 
 ** All the power of Lucene easily exposed through simple configuration / plugins.
 * Per operation consistency
 ** Single document level operations are atomic, consistent, isolated and durable.
-* Open Source under the Apache License, version 2 ("ALv2")_
+* Open Source under the Apache License, version 2 ("ALv2")
 
 # Example usage
 
-_## Using Docker Compose
+## Using Docker Compose
 Add the following services to your `docker-compose.yml` to integrate an Elasticsearch instance in [your BDE pipeline](https://github.com/big-data-europe/app-bde-pipeline): 
 ```
 elasticsearch:
@@ -88,9 +88,8 @@ If it returns a JSON object, something starting with:
 
     {"{index_name}":{"mappings":{"{mappings_name}-cars":{"...
     
-... then you are all set._
+... then you are all set.
 
 # Scaling
 
-_Elasticsearch is built to scale. Each index is broken down into shards, and each shard can have one or more replica. By default, an index is created with 5 shards and 1 replica per shard (5/1). There are many topologies that can be used, including 1/10 (improve search performance), or 20/1 (improve indexing performance, with search executed in a map reduce fashion across shards).
-_
+Elasticsearch is built to scale. Each index is broken down into shards, and each shard can have one or more replica. By default, an index is created with 5 shards and 1 replica per shard (5/1). There are many topologies that can be used, including 1/10 (improve search performance), or 20/1 (improve indexing performance, with search executed in a map reduce fashion across shards).
