@@ -1,7 +1,7 @@
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
 | Website                | http://cassandra.apache.org/                                            |
-| Supported versions     | 2.2.4
+| Supported versions     | 2.2.6
 | Current responsible(s) | Yiannis Mouchakis @ NCSR-D -- gmouchakis@iit.demokritos.gr                          |
 | Docker image(s)        | bde2020/cassandra                                       |
 | More info              | http://docs.datastax.com/en/cassandra/2.0/cassandra/gettingStartedCassandraIntro.html                                      |
