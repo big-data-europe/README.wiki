@@ -10,7 +10,7 @@
 
 # Short description
 
-Elasticsearch is a distributed, RESTful search and analytics engine capable of solving a growing number of use cases.Features include:
+Elasticsearch is a distributed, RESTful search and analytics engine capable of solving a growing number of use cases. Features include:
 * Distributed and Highly Available Search Engine.
 ** Each index is fully sharded with a configurable number of shards.
 ** Each shard can have one or more replicas.
@@ -35,6 +35,7 @@ Elasticsearch is a distributed, RESTful search and analytics engine capable of s
 ** Single document level operations are atomic, consistent, isolated and durable.
 * Open Source under the Apache License, version 2 ("ALv2")
 
+(From: https://github.com/elastic/elasticsearch)
 # Example usage
 
 ## Using Docker Compose
