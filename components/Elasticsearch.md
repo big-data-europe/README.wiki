@@ -12,7 +12,7 @@
 
 Elasticsearch is a distributed, RESTful search and analytics engine capable of solving a growing number of use cases. Features include:
 _* Distributed and Highly Available Search Engine.
-** Each index is fully sharded with a configurable number of shards.
+_** Each index is fully sharded with a configurable number of shards.
 ** Each shard can have one or more replicas.
 ** Read / Search operations performed on any of the replica shards.
 * Multi Tenant with Multi Types.
@@ -33,7 +33,7 @@ _* Distributed and Highly Available Search Engine.
 ** All the power of Lucene easily exposed through simple configuration / plugins.
 * Per operation consistency
 ** Single document level operations are atomic, consistent, isolated and durable.
-* Open Source under the Apache License, version 2 ("ALv2")_
+* Open Source under the Apache License, version 2 ("ALv2")
 
 (From: https://github.com/elastic/elasticsearch)
 # Example usage
