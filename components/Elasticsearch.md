@@ -14,11 +14,11 @@ Elasticsearch is a distributed, RESTful search and analytics engine capable of s
 * Setup
   * -m   SML view definition file
 * Distributed and Highly Available Search Engine.
-** Each index is fully sharded with a configurable number of shards.
-** Each shard can have one or more replicas.
-** Read / Search operations performed on any of the replica shards.
+  * Each index is fully sharded with a configurable number of shards.
+  * Each shard can have one or more replicas.
+  * Read / Search operations performed on any of the replica shards.
 * Multi Tenant with Multi Types.
-** Support for more than one index.
+  * Support for more than one index.
 ** Support for more than one type per index.
 ** Index level configuration (number of shards, index storage, ...).
 * Various set of APIs
