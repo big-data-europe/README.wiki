@@ -47,11 +47,6 @@ Start consul key-value store on `node-1`
 $ sudo docker run -d -p 8500:8500 -h consul --name consul progrium/consul -server -bootstrap
 ```
 
-You can as well start zookeeper key-value store on `node-1` if you prefer using it over consul:
-```
-$ docker run --restart=always -d -p 2181:2181 --name zookeeper zookeeper
-```
-
 Update the Docker daemon options on each machine that will be part of the swarm (`node-2`, `node-3`, `node-4`). Open the file.
 ```bash
 $ nano /etc/default/docker
@@ -67,7 +62,12 @@ Restart the Docker daemon
 $ sudo service docker restart
 ```
 
-On Ubuntu 16.04 you need to edit the following file (we will use Zookeeper as an example here):
+You can as well start zookeeper key-value store on `node-1` if you prefer using it over consul:
+```
+$ docker run --restart=always -d -p 2181:2181 --name zookeeper zookeeper
+```
+
+Then on Ubuntu 16.04 you need to edit the following file to point to Zookeeper:
 ```bash
 $ sudo vim /lib/systemd/system/docker.service
 ExecStart=/usr/bin/dockerd -H fd:// -H tcp://0.0.0.0:2375 --cluster-store=zk://{node-1}:2181 --cluster-advertise={node-x}:2375
