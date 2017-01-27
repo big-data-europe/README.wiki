@@ -12,6 +12,8 @@ _Tip: if you use AWS boxes, make sure to use the internal IP addresses to setup 
 
 ### Install Docker >=1.9
 
+If you have different linux distro (e.g. CentOS) or different version of Ubuntu refer to [official installation instructions](https://docs.docker.com/engine/installation/).
+
 Upgrade kernel to >3.19.0-50 on each of the machines
 ```bash
 $ sudo apt-get update
@@ -45,6 +47,11 @@ Start consul key-value store on `node-1`
 $ sudo docker run -d -p 8500:8500 -h consul --name consul progrium/consul -server -bootstrap
 ```
 
+You can as well start zookeeper key-value store on `node-1` if you prefer using it over consul:
+```
+$ docker run --restart=always -d -p 2181:2181 --name zookeeper zookeeper
+```
+
 Update the Docker daemon options on each machine that will be part of the swarm (`node-2`, `node-3`, `node-4`). Open the file.
 ```bash
 $ nano /etc/default/docker
@@ -60,6 +67,19 @@ Restart the Docker daemon
 $ sudo service docker restart
 ```
 
+On Ubuntu 16.04 you need to edit the following file (we will use Zookeeper as an example here):
+```bash
+$ sudo vim /lib/systemd/system/docker.service
+ExecStart=/usr/bin/dockerd -H fd:// -H tcp://0.0.0.0:2375 --cluster-store=zk://{node-1}:2181 --cluster-advertise={node-x}:2375
+$ sudo systemctl daemon-reload
+$ sudo systemctl restart docker
+$ sudo docker info
+...
+Cluster Store: zk://192.168.122.121:2181
+Cluster Advertise: 192.168.122.121:2375
+...
+```
+
 ### Setup Docker Swarm
 Start a Swarm Agent container on each node that will join the swarm. So in our case, after this step, a container will be running on `node-2`, `node-3` and `node-4`. Note: replace `{node-1}` and `{node-x}` with the correct IP addresses. The name of the Docker container doesn't matter as long as it is unique.
 
@@ -67,9 +87,19 @@ Start a Swarm Agent container on each node that will join the swarm. So in our c
 $ sudo docker run --name {node-x} -d swarm join --advertise={node-x}:2375 consul://{node-1}:8500
 ```
 
+Or in case of zookeeper:
+```bash
+$ sudo docker run --name {node-x} -d swarm join --advertise={node-x}:2375 zk://{node-1}:2181
+```
+
 Start the primary Swarm manager on `node-1`
 ```bash
 $ sudo docker run --name swarm-manager-1 -d -p 4000:4000 swarm manage -H :4000 --replication --advertise {node-1}:4000 consul://{node-1}:8500
+```
+
+Or in case you are running zookeeper:
+```bash
+$ sudo docker run --name swarm-manager-1 -d -p 4000:4000 swarm manage -H :4000 --replication --advertise {node-1}:4000 zk://{node-1}:2181
 ```
 
 Start a secondary Swarm manager on `node-2`
@@ -77,7 +107,23 @@ Start a secondary Swarm manager on `node-2`
 $ sudo docker run --name swarm-manager-2 -d -p 4000:4000 swarm manage -H :4000 --replication --advertise {node-2}:4000 consul://{node-1}:8500
 ```
 
+Or in case of Zookeeper:
+```bash
+$ sudo docker run --name swarm-manager-2 -d -p 4000:4000 swarm manage -H :4000 --replication --advertise {node-2}:4000 zk://{node-1}:2181
+```
+
 Validate the setup. The Docker info command should list each node in the swarm.
 ```bash
 $ sudo docker run -H tcp://{node-1}:4000 info
+```
+
+You can as well run the following command on node-1:
+```bash
+$ sudo docker -H :4000 info
+```
+
+To create an overlay network:
+```bash
+$ docker -H :4000 network create -d overlay test
+$ docker -H :4000 network ls
 ```
