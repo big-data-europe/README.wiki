@@ -261,3 +261,110 @@ volumes:
   hadoop_namenode:
   hadoop_datanode:
 ```
+
+# Adding Integrator UI
+The last step is to add Integrator UI. First thing, you should not use build definitions in your docker-compose files when deploying to swarm. For example, this is wrong:
+```
+version: "2"
+
+services:
+  integrator-ui:
+    build: ./integrator-ui
+    environment:
+      VIRTUAL_HOST: "integrator-ui.big-data-europe.aksw.org"
+...
+```
+We should create a git repository on github, build our custom integrator UI image and push it to docker hub.
+[Go and create one](https://github.com/new), we will name this one [integrator-tutorial](https://github.com/earthquakesan/integrator-tutorial).
+You can [simply extend](https://github.com/earthquakesan/integrator-tutorial/blob/master/Dockerfile) integrator UI image as follows:
+```
+FROM bde2020/integrator-ui:0.3.0
+
+COPY user-interfaces /app/config/user-interfaces
+```
+In the root of the repository, create a [user-interfaces](https://github.com/earthquakesan/integrator-tutorial/blob/master/Dockerfile) file containing the URLs of your services and labels to be displayed in the header. The labels can be arbitrary, we define "Namenode" and "Datanode" here. The base-url parameters should correspond to VIRTUAL_HOST environmental variable, so that it can be resolved to the actual service.
+```
+{ "data": [
+  {
+    "id": 1,
+    "type": "user-interfaces",
+    "attributes": {
+      "label": "Namenode",
+      "base-url": "http://namenode.big-data-europe.aksw.org/",
+      "append-path": ""
+    }
+  },
+  {
+    "id": 2,
+    "type": "user-interfaces",
+    "attributes": {
+      "label": "Datanode",
+      "base-url": "http://datanode.big-data-europe.aksw.org/",
+      "append-path": ""
+    }
+  }
+]
+}
+```
+
+Now we need to go to [Docker Hub](https://hub.docker.com) and create and automated build for this repository. We named ours [integrator-tutorial](https://hub.docker.com/r/earthquakesan/integrator-tutorial/). And now we finally can include it into docker-compose definition:
+```
+version: "2"
+
+services:
+  integrator-ui:
+    image: earthquakesan/integrator-tutorial
+    environment:
+      - VIRTUAL_HOST="integrator-ui.big-data-europe.aksw.org"
+  csswrapper:
+    image: bde2020/nginx-proxy-with-css:latest
+    ports:
+      - "80:80"
+    volumes:
+      -  /var/run/docker.sock:/tmp/docker.sock:ro
+    environment:
+      - "constraint:node==akswnc4.aksw.internal"
+  namenode:
+    image: bde2020/hadoop-namenode:1.1.0-hadoop2.7.1-java8
+    container_name: namenode
+    expose:
+      - "50070"
+    volumes:
+      - hadoop_namenode:/hadoop/dfs/name
+    environment:
+      - CLUSTER_NAME=test
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
+      - CORE_CONF_hadoop_http_staticuser_user=root
+      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
+      - CORE_CONF_hadoop_proxyuser_hue_groups=*
+      - HDFS_CONF_dfs_webhdfs_enabled=true
+      - HDFS_CONF_dfs_permissions_enabled=false
+      - VIRTUAL_HOST="namenode.big-data-europe.aksw.org"
+      - VIRTUAL_PORT="50070"
+      - CSS_SOURCE="hadoop"  
+  datanode:
+    image: bde2020/hadoop-datanode:1.1.0-hadoop2.7.1-java8
+    depends_on:
+      - namenode
+    expose:
+      - "50075"
+    volumes:
+      - hadoop_datanode:/hadoop/dfs/data
+    environment:
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
+      - CORE_CONF_hadoop_http_staticuser_user=root
+      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
+      - CORE_CONF_hadoop_proxyuser_hue_groups=*
+      - HDFS_CONF_dfs_webhdfs_enabled=true
+      - HDFS_CONF_dfs_permissions_enabled=false
+      - VIRTUAL_HOST="datanode.big-data-europe.aksw.org"
+      - VIRTUAL_PORT="50075"
+      - CSS_SOURCE="hadoop"
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:
+```
+
+# Running this tutorial
+Simply copy the last docker-compose snippet and save it as docker-compose.yml. Then run ```docker-compose -H :4000 up```
