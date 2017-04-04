@@ -1,9 +1,9 @@
 # What is Integrator UI?
-Integrator UI is an application, which simply put together available web interfaces from BDI Stack.
-In this tutorial we show how to enhance the BDI Stack with Integrator UI and CSSWrapper, which is a required component for Integrator UI.
+Integrator UI is an application, which integrates available web interfaces within a BDI Stack. In this tutorial we show how to enhance a BDI Stack with Integrator UI and CSSWrapper, which is a required component for the Integrator UI.
 
 # Preliminaries
-This tutorial will use docker snippets available on [Big Data Europe Github repository](https://github.com/big-data-europe/docker-hadoop). We start by taking docker-compose snippet of the most ubiquitous component of big data applications: [Apache Hadoop](https://github.com/big-data-europe/docker-hadoop/blob/1.1.0-hadoop2.7.1-java8/docker-compose.yml).
+We will use docker snippets available on the [Big Data Europe Github](https://github.com/big-data-europe). In particular, we will use the most ubiquitous component of big data applications: [Apache Hadoop](https://github.com/big-data-europe/docker-hadoop/blob/1.1.0-hadoop2.7.1-java8/docker-compose.yml). The docker-compose.yml is shown below.
+
 ```
 version: "2"
 
@@ -88,7 +88,7 @@ volumes:
   hadoop_historyserver:
 ```
 
-For the purpose of this tutorial, we will trim the contents of the docker-compose definition to contain just one namenode and one datanode:
+For demonstration purposes, we will reduce the docker-compose definition to a minimal setup: one NameNode and one DataNode.
 ```
 version: "2"
 
@@ -118,7 +118,8 @@ volumes:
   hadoop_datanode:
 ```
 
-The next step is to unpack [./hadoop.env](https://github.com/big-data-europe/docker-hadoop/blob/1.1.0-hadoop2.7.1-java8/hadoop.env) into docker-compose to have the environmental variables in one place for quick tweaking. As you see below the environmental variables define defaultFS for hadoop and hue user/group for Hue filebrowser (not used in this tutorial). We also remove "container_name" for datanode to enable horizontal scaling with docker-compose scale command.
+Our next step will be to unpack environmental variables from [./hadoop.env](https://github.com/big-data-europe/docker-hadoop/blob/1.1.0-hadoop2.7.1-java8/hadoop.env) into docker-compose.yml definition so that we will be able to have everything in one place for quick tweaking. As you can see here below, the environmental variables define defaultFS for Hadoop. Thus we can remove "container_name" for DataNode in order to enable horizontal scaling with docker-compose scale command. Moreover we will define integrator-ui external overlay network to deploy on Docker Swarm (external networks are handy when you want to control IP ranges for the containers).
+
 ```
 version: "2"
 
@@ -126,34 +127,36 @@ services:
   namenode:
     image: bde2020/hadoop-namenode:1.1.0-hadoop2.7.1-java8
     container_name: namenode
+    expose:
+      - "50070"
     volumes:
       - hadoop_namenode:/hadoop/dfs/name
+    networks:
+      - integrator-ui
     environment:
       - CLUSTER_NAME=test
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
-  
   datanode:
     image: bde2020/hadoop-datanode:1.1.0-hadoop2.7.1-java8
     depends_on:
       - namenode
+    expose:
+      - "50075"
+    networks:
+      - integrator-ui
     volumes:
       - hadoop_datanode:/hadoop/dfs/data
     environment:
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
 
 volumes:
   hadoop_namenode:
   hadoop_datanode:
+
+networks:
+  integrator-ui:
+    external:
+      name: integrator-ui
 ```
 
 # Adding CSSWrapper proxy
@@ -167,47 +170,55 @@ services:
     image: bde2020/nginx-proxy-with-css:latest
     ports:
       - "80:80"
+    networks:
+      - integrator-ui
     volumes:
-      -  /var/run/docker.sock:/tmp/docker.sock:ro
+      - nginx-volume:/usr/share/nginx/html
+      - /var/run/docker.sock:/tmp/docker.sock:ro
     environment:
       - "constraint:node==akswnc4.aksw.internal"
+      - DOCKER_HOST=tcp://172.18.160.16:4000
   namenode:
     image: bde2020/hadoop-namenode:1.1.0-hadoop2.7.1-java8
     container_name: namenode
+    expose:
+      - "50070"
     volumes:
       - hadoop_namenode:/hadoop/dfs/name
+    networks:
+      - integrator-ui
     environment:
       - CLUSTER_NAME=test
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
-  
   datanode:
     image: bde2020/hadoop-datanode:1.1.0-hadoop2.7.1-java8
     depends_on:
       - namenode
+    expose:
+      - "50075"
+    networks:
+      - integrator-ui
     volumes:
       - hadoop_datanode:/hadoop/dfs/data
     environment:
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
 
 volumes:
   hadoop_namenode:
   hadoop_datanode:
+  nginx-volume:
+
+networks:
+  integrator-ui:
+    external:
+      name: integrator-ui
 ```
 
-It is exposes port 80 to the outside world through host machine and thus should be allocated on the host with public IP address. 
-It can also be simply a host where URLs of services will be resolved to. In our case it is akswnc4.aksw.internal.
+CSSWrapper exposes port 80 to the outside world through host machine and thus should be allocated on the host with public IP address. 
+In our case it is akswnc4.aksw.internal ("constraint:node==akswnc4.aksw.internal")
 
-The CSSWrapper needs to know (a) which URL corresponds to which service and (b) which CSS to inject (or not) there. We configure it using VIRTUAL_HOST (URL), VIRTUAL_PORT (if differs from 80) and CSS_SOURCE environmental variables. CSSWrapper requires that docker image contain EXPOSE closes for VIRTUAL_PORT, otherwise it will fail to work. To ensure this, we define expose clauses explicitly in the docker-compose definition.
+The CSSWrapper needs to know (a) which URL corresponds to which service and (b) which CSS to inject (or not). We configure it using VIRTUAL_HOST (URL), VIRTUAL_PORT (if differs from 80) and CSS_SOURCE environmental variables. CSSWrapper requires that the docker image contains EXPOSE closes for VIRTUAL_PORT, otherwise it will fail to work. With the objective to ensure this, we define expose clauses explicitly in the docker-compose definition. For more details, see [CSSWrapper repository](https://github.com/big-data-europe/docker-nginx-proxy-with-css). For better understanding how CSSWrapper works, you can refer to [blog post on nginx reverse proxy](https://www.big-data-europe.eu/using-reverse-proxy-inside-bde-platform-jwildernginx-setup-for-docker-swarm/).
+
 ```
 version: "2"
 
@@ -216,10 +227,14 @@ services:
     image: bde2020/nginx-proxy-with-css:latest
     ports:
       - "80:80"
+    networks:
+      - integrator-ui
     volumes:
-      -  /var/run/docker.sock:/tmp/docker.sock:ro
+      - nginx-volume:/usr/share/nginx/html
+      - /var/run/docker.sock:/tmp/docker.sock:ro
     environment:
       - "constraint:node==akswnc4.aksw.internal"
+      - DOCKER_HOST=tcp://172.18.160.16:4000
   namenode:
     image: bde2020/hadoop-namenode:1.1.0-hadoop2.7.1-java8
     container_name: namenode
@@ -227,43 +242,43 @@ services:
       - "50070"
     volumes:
       - hadoop_namenode:/hadoop/dfs/name
+    networks:
+      - integrator-ui
     environment:
       - CLUSTER_NAME=test
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
-      - VIRTUAL_HOST="namenode.big-data-europe.aksw.org"
-      - VIRTUAL_PORT="50070"
-      - CSS_SOURCE="hadoop"  
+      - VIRTUAL_HOST=namenode.big-data-europe.aksw.org
+      - VIRTUAL_PORT=50070
+      - CSS_SOURCE=hadoop  
   datanode:
     image: bde2020/hadoop-datanode:1.1.0-hadoop2.7.1-java8
     depends_on:
       - namenode
     expose:
       - "50075"
+    networks:
+      - integrator-ui
     volumes:
       - hadoop_datanode:/hadoop/dfs/data
     environment:
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
-      - VIRTUAL_HOST="datanode.big-data-europe.aksw.org"
-      - VIRTUAL_PORT="50075"
-      - CSS_SOURCE="hadoop"
+      - VIRTUAL_HOST=datanode.big-data-europe.aksw.org
+      - VIRTUAL_PORT=50075
+      - CSS_SOURCE=hadoop
 
 volumes:
   hadoop_namenode:
   hadoop_datanode:
+  nginx-volume:
+
+networks:
+  integrator-ui:
+    external:
+      name: integrator-ui
 ```
 
 # Adding Integrator UI
-The last step is to add Integrator UI. First thing, you should not use build definitions in your docker-compose files when deploying to swarm. For example, this is wrong:
+The last step is to add Integrator UI. To begin with, we should not use built definitions in the docker-compose.yml when deploying to swarm. For example, this is wrong:
 ```
 version: "2"
 
@@ -274,9 +289,8 @@ services:
       VIRTUAL_HOST: "integrator-ui.big-data-europe.aksw.org"
 ...
 ```
-We should create a git repository on github, build our custom integrator UI image and push it to docker hub.
-[Go and create one](https://github.com/new), we will name this one [integrator-tutorial](https://github.com/earthquakesan/integrator-tutorial).
-You can [simply extend](https://github.com/earthquakesan/integrator-tutorial/blob/master/Dockerfile) integrator UI image as follows:
+The proper way to add Integrator UI is via Docker Hub. Thus we need to create a git repository on github, in order to build our custom integrator UI image and push the docker image to the Docker Hub. We [create](https://github.com/new) one with a name of [integrator-tutorial](https://github.com/earthquakesan/integrator-tutorial) by [extending integrator UI](https://github.com/earthquakesan/integrator-tutorial/blob/master/Dockerfile) image as follows:
+
 ```
 FROM bde2020/integrator-ui:0.3.0
 
@@ -314,16 +328,22 @@ version: "2"
 services:
   integrator-ui:
     image: earthquakesan/integrator-tutorial
+    networks:
+      - integrator-ui
     environment:
-      - VIRTUAL_HOST="integrator-ui.big-data-europe.aksw.org"
+      - VIRTUAL_HOST=integrator-ui.big-data-europe.aksw.org
   csswrapper:
     image: bde2020/nginx-proxy-with-css:latest
     ports:
       - "80:80"
+    networks:
+      - integrator-ui
     volumes:
-      -  /var/run/docker.sock:/tmp/docker.sock:ro
+      - nginx-volume:/usr/share/nginx/html
+      - /var/run/docker.sock:/tmp/docker.sock:ro
     environment:
       - "constraint:node==akswnc4.aksw.internal"
+      - DOCKER_HOST=tcp://172.18.160.16:4000
   namenode:
     image: bde2020/hadoop-namenode:1.1.0-hadoop2.7.1-java8
     container_name: namenode
@@ -331,17 +351,14 @@ services:
       - "50070"
     volumes:
       - hadoop_namenode:/hadoop/dfs/name
+    networks:
+      - integrator-ui
     environment:
       - CLUSTER_NAME=test
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
-      - VIRTUAL_HOST="namenode.big-data-europe.aksw.org"
-      - VIRTUAL_PORT="50070"
-      - CSS_SOURCE="hadoop"  
+      - VIRTUAL_HOST=namenode.big-data-europe.aksw.org
+      - VIRTUAL_PORT=50070
+      - CSS_SOURCE=hadoop
   datanode:
     image: bde2020/hadoop-datanode:1.1.0-hadoop2.7.1-java8
     depends_on:
@@ -350,21 +367,28 @@ services:
       - "50075"
     volumes:
       - hadoop_datanode:/hadoop/dfs/data
+    networks:
+      - integrator-ui
     environment:
       - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
-      - CORE_CONF_hadoop_http_staticuser_user=root
-      - CORE_CONF_hadoop_proxyuser_hue_hosts=*
-      - CORE_CONF_hadoop_proxyuser_hue_groups=*
-      - HDFS_CONF_dfs_webhdfs_enabled=true
-      - HDFS_CONF_dfs_permissions_enabled=false
-      - VIRTUAL_HOST="datanode.big-data-europe.aksw.org"
-      - VIRTUAL_PORT="50075"
-      - CSS_SOURCE="hadoop"
+      - VIRTUAL_HOST=datanode.big-data-europe.aksw.org
+      - VIRTUAL_PORT=50075
+      - CSS_SOURCE=hadoop
 
 volumes:
   hadoop_namenode:
   hadoop_datanode:
+  nginx-volume:
+
+networks:
+  integrator-ui:
+    external:
+      name: integrator-ui
 ```
 
 # Running this tutorial
-Simply copy the last docker-compose snippet and save it as docker-compose.yml. Then run ```docker-compose -H :4000 up```
+Simply copy the last docker-compose snippet and save it as docker-compose.yml. Then run 
+```
+docker -H :4000 network create -d overlay integrator-ui
+docker-compose -H :4000 up
+```
