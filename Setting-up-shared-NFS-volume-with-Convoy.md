@@ -1,6 +1,3 @@
-Setting up shared NFS volume with Convoy
-========================================
-
 To install Convoy with NFS you need first to create a NFS shared directory on
 one machine. Then mount the NFS shared directory on every node. Then you will
 need to install the Docker plugin on every node too.
