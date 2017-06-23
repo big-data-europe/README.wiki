@@ -1,13 +1,22 @@
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
 | Website                | http://spark.apache.org/                                         |
-| Supported versions     | 1.6.2 (Hadoop 2.6)                                               |
-|                        | 1.5.1 (Hadoop 2.6)                                               |
+| Supported versions     | 2.1.1 for Hadoop 2.7+ with OpenJDK 8                             |
+|                        | 2.1.0 for Hadoop 2.7+ with OpenJDK 8                             |
+|                        | 2.0.2 for Hadoop 2.7+ with OpenJDK 8                             |
+|                        | 2.0.1 for Hadoop 2.7+ with OpenJDK 8                             |
+|                        | 2.0.0 for Hadoop 2.7+ with Hive support and OpenJDK 8            |
+|                        | 2.0.0 for Hadoop 2.7+ with Hive support and OpenJDK 7            |
+|                        | 1.6.2 for Hadoop 2.6                                             |
+|                        | 1.5.1 for Hadoop 2.6                                             |
 | Current responsible(s) | Erika Pauwels @ TenForce -- erika.pauwels@tenforce.com           |
 |                        | Aad Versteden @ TenForce -- aad.versteden@tenforce.com           |
-| Docker image(s)        | [bde2020/spark-master:1.6.2-hadoop2.6](https://hub.docker.com/r/bde2020/spark-master/)                             |
-|                        | [bde2020/spark-worker:1.6.2-hadoop2.6](https://hub.docker.com/r/bde2020/spark-worker/)                             |
-|                        | [bde2020/spark-java-template:1.6.2-hadoop2.6](https://hub.docker.com/r/bde2020/spark-java-template/)                      |
+|                        | Gezim Sejdiu @ UBO -- g.sejdiu@gmail.com                         | 
+|                        | Ivan Ermilov @ InfAI -- ivan.s.ermilov@gmail.com                 |    
+| Docker image(s)        | [bde2020/spark-master:latest](https://hub.docker.com/r/bde2020/spark-master/)                             |
+|                        | [bde2020/spark-worker:latest](https://hub.docker.com/r/bde2020/spark-worker/)                             |
+|                        | [bde2020/spark-java-template:latest](https://hub.docker.com/r/bde2020/spark-java-template/)                      |
+|                        | [bde2020/spark-python-template:latest](https://hub.docker.com/r/bde2020/spark-python-template/)                      |
 | More info              | http://spark.apache.org/docs/latest/programming-guide.html       |   
 |                        |                                                                  |
 
@@ -25,7 +34,7 @@ On top of its core, Apache Spark provides 4 libraries:
 Building and running your Spark application on top of the Spark cluster is as simple as extending a template Docker image. Check the template's README for further documentation.
 * [Java template](https://github.com/big-data-europe/docker-spark/tree/master/template/java)
 * Scala template (will be added soon)
-* Python template (will be added soon)
+* [Python template](https://github.com/big-data-europe/docker-spark/tree/master/template/python)
 
 The repository [big-data-europe/demo-spark-sensor-data](https://github.com/big-data-europe/demo-spark-sensor-data) contains a demo application in Java which also integrates with HDFS.
 
