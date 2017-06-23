@@ -1,7 +1,10 @@
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
 | Website                | http://flink.apache.org/                                         |
-| Supported versions     | 1.1.4 for Hadoop 2.7 and Scala 2.11                              |
+| Supported versions     | 1.3.0 for Hadoop 2.7 and Scala 2.11                              |
+|                        | 1.2.1 for Hadoop 2.7 and Scala 2.11                              |
+|                        | 1.2.0 for Hadoop 2.7 and Scala 2.11                              |
+|                        | 1.1.4 for Hadoop 2.7 and Scala 2.11                              |
 |                        | 1.1.3 for Hadoop 2.7 and Scala 2.11                              |
 |                        | 0.10.2 for Hadoop 2.7 and Scala 2.11                             |
 |                        | 0.10.1 for Hadoop 2.7 and Scala 2.11                             |
@@ -12,6 +15,7 @@
 |                        | [bde2020/flink-worker:latest](https://hub.docker.com/r/bde2020/flink-worker/)                           |
 |                        | [bde2020/flink-submit:latest](https://hub.docker.com/r/bde2020/flink-submit/)                           |
 |                        | [bde2020/flink-maven-template:latest](https://hub.docker.com/r/bde2020/flink-maven-template/)                            |
+|                        | [bde2020/flink-sbt-template:latest](https://hub.docker.com/r/bde2020/flink-sbt-template/)                            |
 | More info              | https://ci.apache.org/projects/flink/flink-docs-release-0.10/apis/programming_guide.html                                                            |
 |                        |                                                                  |
 
@@ -40,6 +44,7 @@ You can **integrate** Flink easily with other well-known open source systems bot
 # Example usage
 Building and running your Flink application on top of the Flink cluster can be done by extending a template Docker image. Check the template's README for further documentation.
 * [Maven template](https://github.com/big-data-europe/docker-flink/tree/master/template/maven)
+* [SBT template](https://github.com/big-data-europe/docker-flink/tree/master/template/sbt)
 
 # Scaling
 
