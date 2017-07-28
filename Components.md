@@ -15,7 +15,7 @@ In order to encourage technology reuse and to facilitate the development of a co
 * [[MongoDB]]
 * [[Redis]]
 * [[Virtuoso]]
-* [[zippelin]]
+* [[Zippelin]]
 
 ### Data acquisition
 * [[Flume]]
