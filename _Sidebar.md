@@ -8,15 +8,12 @@
 * Computational frameworks
  * [[Flink]]
  * [[Spark]]
- * [[Storm]]
 
 * Data storage
  * [[Hadoop]]
  * [[Hue HDFS File Browser]]
  * [[Cassandra]]
- * [[CouchDB]]
  * [[Hive]]
- * [[MongoDB]]
  * [[Redis]]
  * [[Virtuoso]]
  * [[4store]]
@@ -27,7 +24,6 @@
 
 * Message passing
  * [[Kafka]]
- * [[Rabbit MQ]]
 
 * Search engines
  * [[Elasticsearch]]
