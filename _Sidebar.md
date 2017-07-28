@@ -18,6 +18,7 @@
  * [[Virtuoso]]
  * [[4store]]
  * [[PostGIS]]
+ * [[zippelin]]
 
 * Data acquisition
  * [[Flume]]
