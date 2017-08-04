@@ -1,7 +1,8 @@
 |                        |                                                                  |
 | :--------------------- | ---------------------------------------------------------------- |
 | Website                | http://spark.apache.org/                                         |
-| Supported versions     | 2.1.1 for Hadoop 2.7+ with OpenJDK 8                             |
+| Supported versions     | 2.2.0 for Hadoop 2.7+ with OpenJDK 8                             |
+|                        | 2.1.1 for Hadoop 2.7+ with OpenJDK 8                             |
 |                        | 2.1.0 for Hadoop 2.7+ with OpenJDK 8                             |
 |                        | 2.0.2 for Hadoop 2.7+ with OpenJDK 8                             |
 |                        | 2.0.1 for Hadoop 2.7+ with OpenJDK 8                             |
