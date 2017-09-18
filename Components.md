@@ -9,7 +9,6 @@ In order to encourage technology reuse and to facilitate the development of a co
 * [[Hadoop]]
 * [[Hue HDFS File Browser]]
 * [[Cassandra]]
-* [[CouchDB]]
 * [[HBase]]
 * [[Hive]]
 * [[MongoDB]]
