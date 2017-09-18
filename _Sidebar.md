@@ -6,39 +6,39 @@
 
 #### [[Components]]
 * Computational frameworks
- * [[Flink]]
- * [[Spark]]
- * [[Storm]]
+  * [[Flink]]
+  * [[Spark]]
+  * [[Storm]]
 
 * Data storage
- * [[Hadoop]]
- * [[Hue HDFS File Browser]]
- * [[Cassandra]]
- * [[Hive]]
- * [[Redis]]
- * [[Virtuoso]]
- * [[4store]]
- * [[PostGIS]]
- * [[Zeppelin]]
+  * [[Hadoop]]
+  * [[Hue HDFS File Browser]]
+  * [[Cassandra]]
+  * [[Hive]]
+  * [[Redis]]
+  * [[Virtuoso]]
+  * [[4store]]
+  * [[PostGIS]]
+  * [[Zeppelin]]
 
 * Data acquisition
- * [[Flume]]
+  * [[Flume]]
 
 * Message passing
- * [[Kafka]]
+  * [[Kafka]]
 
 * Search engines
- * [[Elasticsearch]]
- * [[Solr]]
+  * [[Elasticsearch]]
+  * [[Solr]]
 
 * Semantic components
- * [[DEER]]
- * [[EDCAT]]
- * [[FOX]]
- * [[GeoTriples]]
- * [[Silk]]
- * [[Limes]]
- * [[SEMAGROW engine]]
- * [[Sextant]]
- * [[Strabon]]
- * [[UnifiedViews]]
+  * [[DEER]]
+  * [[EDCAT]]
+  * [[FOX]]
+  * [[GeoTriples]]
+  * [[Silk]]
+  * [[Limes]]
+  * [[SEMAGROW engine]]
+  * [[Sextant]]
+  * [[Strabon]]
+  * [[UnifiedViews]]
