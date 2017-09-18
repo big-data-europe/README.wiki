@@ -8,6 +8,7 @@
 * Computational frameworks
  * [[Flink]]
  * [[Spark]]
+ * [[Storm]]
 
 * Data storage
  * [[Hadoop]]
