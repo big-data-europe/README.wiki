@@ -15,15 +15,23 @@ services:
 
 It might be that some steps in your flow don't match a service in the docker-compose.yml. These are steps that will need to be finished manually by the pipeline executor when running the pipeline. It might also be the case that some services in the docker-compose.yml don't have an INIT_DAEMON_STEP configured. These are services that can start immediately without dependency on another service or action.    
 
-Finally, configure a VIRTUAL_HOST and VIRTUAL_PORT environment variable for each service that needs to be accessible in the Integrator UI. The value of the VIRTUAL_HOST must be the base URI of the service as configured in the Integrator UI configuration in step 3. The value of the VIRTUAL_PORT variable must be the port on which the component's dashboard is available. For example, the Spark Master may have the following configuration:    
+Finally, perform all the necessary steps to add the desired features to the environment, such as logging, cpu stats, etc..
 
-```yml
-services:
-  sparkmaster:  
-    image: bde2020/spark-master:1.5.1-hadoop2.6
-    environment:
-      VIRTUAL_HOST: spark-master.example.big-data-europe.eu
-      VIRTUAL_PORT: 8080
 ```
+spark-master:
+  image: bde2020/spark-master:2.2.0-hadoop2.7
+  container_name: spark-master
+  ports:
+    - "8080:8080"
+    - "7077:7077"
+  environment:
+      VIRTUAL_HOST: "spark-master.big-data-europe.aksw.org"
+      VIRTUAL_PORT: "8080"
+      INIT_DAEMON_STEP: "setup_spark"
+      constraint: "node==<yourmasternode>"
+      STATS: "true" # Log container's CPU stats into the database (e.g docker stats output).
+      LOG: "true # Log container's docker events into the database.
+      logging: "true" # Log container's HTTP traffic.
+``` 
 
 That's it. You now have a Docker Compose pipeline that can run on the BDE platform!
