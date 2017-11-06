@@ -31,7 +31,7 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
   127.0.0.1 new-service.big-data-europe.aksw.org
   ```
 
-  * Modify the file **integrator-ui/user-interfaces** to add a link to the new service in the integrator UI.
+  * Modify the file **user-interfaces** (in [app-bdi-ide](https://github.com/big-data-europe/app-bdi-ide) it is in the **config/integrator-ui/user-interfaces** path) to add a link to the new service in the integrator UI.
 
   ```json
   {
