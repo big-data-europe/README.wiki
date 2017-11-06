@@ -2,5 +2,5 @@ Before starting to construct our whole system we must think about the pieces tha
 
 For example, after prior preparation, we know we want to have a **docker-spark** image running, but supercharged with all the nice features (http log, db log and cpu stats).
 
-Hence, for that we will need the **docker-spark** image, the **virtuoso** database, the **mu-swarm-logger-service** (for logging docker container events & cpu stats), and the **event-query**, **docker-watcher** and **har-transformation** images, all needed for HTTP logging.
+Hence, for that we will need the **docker-spark** image, the **virtuoso** database, the **mu-swarm-logger-service** (for logging docker container events & cpu stats), and the **event-query**, **docker-watcher** & **har-transformation** images, all needed for HTTP logging.
 
