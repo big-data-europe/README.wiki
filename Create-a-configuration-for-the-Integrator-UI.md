@@ -8,17 +8,47 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
 
   * Add the new service(s) to **docker-compose.yml** of the [app-bdi-ide](https://github.com/big-data-europe/app-bdi-ide) project or the container application, it is important to expose the **VIRTUAL_HOST** & **VIRTUAL_PORT** environment variables for the frontend application of those services, to be accessible by the integrator (e.g):
 
-  ```yml
-    docker-spark:
-      image: bde2020/docker-spark:latest
-    links:
-      - identifier:backend
-    expose:
-      - "80"
-    environment:
-      VIRTUAL_HOST: "docker-spark.big-data-europe.aksw.org"
-      VIRTUAL_PORT: "80"
-  ```
+```yml
+spark-master:
+  image: bde2020/spark-master:2.2.0-hadoop2.7
+  container_name: spark-master
+  ports:
+    - "8080:8080"
+    - "7077:7077"
+  environment:
+      VIRTUAL_HOST: "spark-master.big-data-europe.aksw.org"
+      VIRTUAL_PORT: "8080"
+      INIT_DAEMON_STEP: "setup_spark"
+      constraint: "node==<yourmasternode>"
+
+spark-worker-1:
+  image: bde2020/spark-worker:2.2.0-hadoop2.7
+  container_name: spark-worker-1
+  depends_on:
+    - spark-master
+  ports:
+    - "8081:8081"
+  environment:
+      VIRTUAL_HOST: "spark-worker1.big-data-europe.aksw.org"
+      VIRTUAL_PORT: "8081"
+      INIT_DAEMON_STEP: "setup_spark"
+      SPARK_MASTER: "spark://spark-master:7077"
+      constraint: "node==<yourmasternode>"
+
+spark-worker-2:
+  image: bde2020/spark-worker:2.2.0-hadoop2.7
+  container_name: spark-worker-2
+  depends_on:
+    - spark-master
+  ports:
+    - "8082:8081"
+  environment:
+      VIRTUAL_HOST: "spark-worker2.big-data-europe.aksw.org"
+      VIRTUAL_PORT: "8082"
+      INIT_DAEMON_STEP: "setup_spark"
+      SPARK_MASTER: "spark://spark-master:7077"
+      constraint: "node==<yourmasternode>"
+```
 
   * Add an entry in **/etc/hosts** to point the url to localhost (or wherever your service is running) (e.g):
 
@@ -27,7 +57,9 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
   127.0.0.1 swarm-ui.big-data-europe.aksw.org
   127.0.0.1 kibana.big-data-europe.aksw.org
   (..)
-  127.0.0.1 docker-spark.big-data-europe.aksw.org
+  127.0.0.1 spark-master.big-data-europe.aksw.org
+  127.0.0.1 spark-worker1.big-data-europe.aksw.org
+  127.0.0.1 spark-worker2.big-data-europe.aksw.org
   ```
 
   * Modify the file **user-interfaces** (in [app-bdi-ide](https://github.com/big-data-europe/app-bdi-ide) it is in the **config/integrator-ui/user-interfaces** path) to add a link to the new service in the integrator UI.
@@ -41,12 +73,35 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
         "type": "user-interfaces",
         "attributes": {
           "engine": false,
-          "repo-name": "docker-spark-engine",
-          "label": "My new Service",
-          "base-url": "http://new-service.big-data-europe.aksw.org/",
+          "repo-name": "",
+          "label": "Spark Master",
+          "base-url": "http://spark-master.big-data-europe.aksw.org/",
+          "append-path": ""
+        }
+      },
+      {
+        "id": 2,
+        "type": "user-interfaces",
+        "attributes": {
+          "engine": false,
+          "repo-name": "",
+          "label": "Spark Worker 1",
+          "base-url": "http://spark-worker1.big-data-europe.aksw.org/",
+          "append-path": ""
+        }
+      },
+      {
+        "id": 3,
+        "type": "user-interfaces",
+        "attributes": {
+          "engine": false,
+          "repo-name": "",
+          "label": "Spark Worker 2",
+          "base-url": "http://spark-worker2.big-data-europe.aksw.org/",
           "append-path": ""
         }
       }
+
     ]
   }
   ```
@@ -67,8 +122,8 @@ Adding a new service involves changing the **config/integrator-ui/user-interface
       "type": "user-interfaces",
       "attributes": {
         "engine": true,
-        "repo-name": "ember-stack-builder-frontend",
-        "label": "Stack Builder",
+        "repo-name": "docker-spark-hypothetical-engine-repo",
+        "label": "Spark Engine",
         "base-url": "",
         "append-path": ""
       }
