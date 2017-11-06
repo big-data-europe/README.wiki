@@ -9,15 +9,14 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
   * Add the new service(s) to **docker-compose.yml** of the [app-bdi-ide](https://github.com/big-data-europe/app-bdi-ide) project or the container application, it is important to expose the **VIRTUAL_HOST** & **VIRTUAL_PORT** environment variables for the frontend application of those services, to be accessible by the integrator (e.g):
 
   ```yml
-    new-service-frontend:
-      image: bde2020/new-service-frontend:latest
+    docker-spark:
+      image: bde2020/docker-spark:latest
     links:
-      - csswrapper
       - identifier:backend
     expose:
       - "80"
     environment:
-      VIRTUAL_HOST: "new-service.big-data-europe.aksw.org"
+      VIRTUAL_HOST: "docker-spark.big-data-europe.aksw.org"
       VIRTUAL_PORT: "80"
   ```
 
@@ -28,7 +27,7 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
   127.0.0.1 swarm-ui.big-data-europe.aksw.org
   127.0.0.1 kibana.big-data-europe.aksw.org
   (..)
-  127.0.0.1 new-service.big-data-europe.aksw.org
+  127.0.0.1 docker-spark.big-data-europe.aksw.org
   ```
 
   * Modify the file **user-interfaces** (in [app-bdi-ide](https://github.com/big-data-europe/app-bdi-ide) it is in the **config/integrator-ui/user-interfaces** path) to add a link to the new service in the integrator UI.
@@ -42,7 +41,7 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
         "type": "user-interfaces",
         "attributes": {
           "engine": false,
-          "repo-name": "my-new-service",
+          "repo-name": "docker-spark-engine",
           "label": "My new Service",
           "base-url": "http://new-service.big-data-europe.aksw.org/",
           "append-path": ""
