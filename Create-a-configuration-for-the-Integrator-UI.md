@@ -1,5 +1,8 @@
-The Integrator UI shows all the existing component dashboards in a unified interface. For each dashboard a menu item is shown in the navigation bar at the top. The BDE CSS style will be applied automatically on the dashboards. The pilot case partner needs to configure the dashboards and the order in which they should appear in the Integrator UI.
-The configuration of the Integrator UI is done through a JSON file. There are two ways of adding new services to the Integrator UI, either using **iframes** or adding them as **ember engines**
+The Integrator UI shows all the existing component dashboards in a unified interface. For each dashboard a menu item is shown in the navigation bar at the top. 
+
+The BDE CSS style will be applied automatically on the dashboards. The pilot case partner needs to configure the dashboards and the order in which they should appear in the Integrator UI.
+
+The configuration of the Integrator UI is done through a JSON file. There are two ways of adding new services to the Integrator UI, either using **iframes** or adding them as **ember engines**.
 
 # How to add new services (Iframe)
 
