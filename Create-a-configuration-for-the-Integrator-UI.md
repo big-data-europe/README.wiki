@@ -6,7 +6,7 @@ The configuration of the Integrator UI is done through a JSON file. There are tw
 
 # How to add new services (Iframe)
 
-  * Add the new service(s) to **docker-compose.yml**, it is important to expose the **VIRTUAL_HOST** & **VIRTUAL_PORT** environment variables for the frontend application of those services, to be accessible by the integrator (e.g):
+  * Add the new service(s) to **docker-compose.yml** of the [app-bdi-ide](https://github.com/big-data-europe/app-bdi-ide) project or the container application, it is important to expose the **VIRTUAL_HOST** & **VIRTUAL_PORT** environment variables for the frontend application of those services, to be accessible by the integrator (e.g):
 
   ```yml
     new-service-frontend:
