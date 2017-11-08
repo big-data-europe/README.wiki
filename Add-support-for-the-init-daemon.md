@@ -48,3 +48,37 @@ The bash script used can be found in the Spark base image folder. You can reuse 
 * **INIT_DAEMON_STEP**: name of the step the service corresponds with. I.e. the service cannot start before the steps before this step have finished. This value needs to be set by the pilot case partner in the docker-compose.yml as explained later.    
 
 In some cases it might be that start and finish of a service cannot easily be reported to the init daemon service automatically. We can fallback to manual intervention in those cases, i.e. the executor of the pipeline needs to report manually whether a service has started successfully. However, we intend to automate as much as possible and reduce manual intervention to a minimum. 
+
+# Using the init-daemon with the [delta-service](https://github.com/mu-semtech/mu-delta-service) and the [mu-swarm-logger-service](https://github.com/big-data-europe/mu-swarm-logger-service)
+When using the init-daemon, the delta service and the mu-swarm-logger-service, it is also possible to update its step status automatically when a healthcheck is marked as healthy or unhealthy. 
+
+To do so, the init-daemon should subscribe to the effective deltas in order to be warned when a new healthcheck is detected. Modify the subscribers.json used to configure your delta as follows (where "initdaemon" is the name used for your init-daemon microservice):
+```
+{
+  "potentials":[
+  ],
+  "effectives":[
+    "http://initdaemon/process_delta"
+  ]
+}
+```
+
+Your mu-swarm-logger-service must also be configured to communicate with the delta service instead of the database directly, in order to warn any listeners when a new docker event is produced. Modify your docker-compose.yml file as follows (where "logger" is the name used for your mu-swarm-logger-service):
+```
+logger:
+  links:
+    - delta:database
+```
+
+You must then provide a few configurations on your microservice. Please check the example below (where "my-service" is the name of your microservice):
+```
+my-service:
+  labels:
+    - "LOG=1"
+  environment:
+    INIT_DAEMON_STEP: step_1
+    INIT_DAEMON_STEP_STATUS_WHEN_HEALTHY: done
+    INIT_DAEMON_STEP_STATUS_WHEN_UNHEALTHY: failed
+```
+
+That's it! Your microservice should now be watched by the init-daemon for any changes to its health_status. 
