@@ -15,3 +15,7 @@ Instructions on how to trigger a build on Docker Hub when a GitHub repository is
 ***
 ### [[Implementing Pilot on BDE Stack]]
 Instructions on how to implement a pilot pipeline .
+
+***
+### [[Implementing Pilot on BDI Platform]]
+Instructions on how to use a pilot pipeline on the BDI platform .
