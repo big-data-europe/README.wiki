@@ -1,13 +1,13 @@
 ### [[BDE stack]]
-Get an overview of the BDE platform.
+Get an overview of the BDE stack.
 
 ***
 ### [[Installation]]
-How to install the BDE platform on your cluster.
+How to install the BDE stack on your cluster.
 
 ***
 ### [[Components]]
-Get an overview of the supported components by the BDE platform.
+Get an overview of the supported components by the BDE stack.
 
 ***
 ### [[Trigger builds on Docker Hub]]
