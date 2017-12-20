@@ -1,5 +1,5 @@
 #### [[Home]]
-#### [[BDE platform]]
+#### [[BDE slatform]]
 #### [[Installation]]
 * [Manual installation](Manual-installation)
 * [Docker Machine](Installation-with-Docker-Machine)
