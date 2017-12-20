@@ -1,5 +1,7 @@
 #### [[Home]]
 #### [[BDE stack]]
+#### [[Implementing pilot on BDE stack]]
+#### [[Implementing pilot on BDI platform]]
 #### [[Installation]]
 * [Manual installation](Manual-installation)
 * [Docker Machine](Installation-with-Docker-Machine)
