@@ -63,7 +63,7 @@ spark-worker-2:
   127.0.0.1 spark-worker1.big-data-europe.aksw.org
   127.0.0.1 spark-worker2.big-data-europe.aksw.org
   ```
-
+ 
   * Modify the file **user-interfaces** (in [app-bdi-ide](https://github.com/big-data-europe/app-bdi-ide) it is in the **config/integrator-ui/user-interfaces** path) to add a link to the new service in the integrator UI.
 
   ```json
@@ -131,6 +131,14 @@ Adding a new service involves changing the **config/integrator-ui/user-interface
       }
     }
   ]
+}
+```
+You will also need to fork the [integrator-ui](https://github.com/big-data-europe/app-integrator-ui.git) repository and add the proper git url for your ember-engine in the package.json then replace the default integrator-ui by your forked version:
+```json
+{
+  "devDependencies": {
+    "ember-pipeline-builder-engine": "https://github.com/big-data-europe/ember-pipeline-builder-engine.git#v1.2.1"
+  }
 }
 ```
 
