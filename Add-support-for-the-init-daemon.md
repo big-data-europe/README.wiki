@@ -81,4 +81,14 @@ my-service:
     INIT_DAEMON_STEP_STATUS_WHEN_UNHEALTHY: failed
 ```
 
+Last but not least, your microservice needs to provide a healthcheck which will automatically be taken up by the swarm-logger:
+```
+my-service:
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:4567"]
+    interval: 30s
+    timeout: 10s
+    retries: 5
+```
+
 That's it! Your microservice should now be watched by the init-daemon for any changes to its health_status. 
