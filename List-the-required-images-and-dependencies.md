@@ -1,4 +1,4 @@
-Before starting to construct our whole system we must think about the pieces that will conform it. This is the moment to reflect on which services we want to have running and the relationships between them. Also, one could think upfront which services to log (http logging).
+Before starting to construct our whole system we must think about the pieces that will form it. This is the time to reflect on which services we want to have running and the relationships between them. Also, one could think upfront which services to log (http logging).
 
 For example, after prior preparation, we know we want to have a **Spark** instance running, but supercharged with all the nice features (http log, db log).
 
