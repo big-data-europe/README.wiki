@@ -18,4 +18,7 @@ networks:
       name: bdiplatform_initdaemon
 ```
 
-Now that the workflow and steps are created and your service has joined the init-daemon network, the init-daemon is ready to manage your workflow. Your service can now use the init-daemon to manage its process. 
+Now that the workflow and steps are created and your service has joined the init-daemon network, the init-daemon is ready to manage your workflow. 
+
+You could for exemple ask if our service is ready to be started as follows:
+`curl http://initdaemon/canExecute?step=step_1`
