@@ -2,4 +2,4 @@ Once you are done with your configurations, you can start a pipeline of your sta
 
 A new pipeline will then be created from your stack's docker-compose.yml, which you can start by pressing the "up" button. 
 
-Once started, you can monitor the stats and the logs of your containers (if you configured your docker-compose.yml properly). 
+Once started, you can monitor the stats and the logs of your containers (if you configured your docker-compose.yml for it). 
