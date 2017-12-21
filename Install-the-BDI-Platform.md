@@ -5,4 +5,4 @@ You can find the BDI platform [here](https://github.com/big-data-europe/app-bdi-
 3. Run the install script (which will configure the docker-compose to your environment and modify your hosts file): `sudo ./scripts/install.sh`
 4. Start the platform: `docker-compose up`
 
-Your BDI platform should now be reachable at the following address: `http://integrator-ui.big-data-europe.aksw.org`.
+Your BDI platform should now be reachable [here](http://integrator-ui.big-data-europe.aksw.org).
