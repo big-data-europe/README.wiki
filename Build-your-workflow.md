@@ -1,7 +1,7 @@
 The workflow builder allows you to specify in which sequence your services should start. 
 
 1. Browse to the [workflow builder](http://integrator-ui.big-data-europe.aksw.org/workflow-builder?activeId=2&appendPath=).
-2. Create a new workflow and link it to an existing docker-compose file (which means you have to have created your stack first).
+2. Create a new workflow and link it to an existing stack's docker-compose file.
 3. Create your steps and manage the order in which they should be completed.
 4. Edit your docker-compose file and add the necessary properties: 
 ```
