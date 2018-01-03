@@ -21,11 +21,11 @@ my-service:
   labels:
     - "LOG=true"
     - "STATS=true"
-    - "ELASTIC=true"
+    - "logging=true"
 ```
-* All the containers that have a label LOG will be logged in the datastore.
-* All the containers that have a label STATS will have their stats (taken from the docker daemon) logged into the database.
-* All the containers that have a label ELASTIC will have their stats pushed into an Elasticsearch instance.
+* All the containers that have a label **LOG** will be logged in the datastore.
+* All the containers that have a label **STATS** will have their stats (taken from the docker daemon) logged into the database.
+* All the containers that have a label **logging** will have their network traffic stats pushed into an Elasticsearch instance.
 
 ### Init-daemon: 
 Instead of having a init-daemon instance per pipeline, the BDI platform comes equipped with its own, which means that once you have created the workflow sequence in the workflow builder, your services will be able to query the init-daemon to check whether they can start. Of course, you still have to make sure your services actually query the init-daemon for that information.
