@@ -6,3 +6,11 @@ You can find the BDI platform [here](https://github.com/big-data-europe/app-bdi-
 4. Start the platform: `docker-compose up`
 
 Your BDI platform should now be reachable [here](http://integrator-ui.big-data-europe.aksw.org).
+
+
+***
+**[[Implementing Pilot on BDI Platform]]**
+1. **[[Install the BDI Platform]]** 
+2. [[Prepare your stack]]  
+3. [[Build your workflow]]  
+4. [[Start a new pipeline]]
