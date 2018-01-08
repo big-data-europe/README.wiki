@@ -58,3 +58,10 @@ Once this is done, your services can reach the initdaemon as follows: `curl http
 ## Creating stack
 Browse to `http://integrator-ui.big-data-europe.aksw.org/` and click "swarm-ui" in the headers.
 You can now create a new stack by pressing the corresponding button and by providing a name, an optional icon and a docker-compose file from either a git repository or already stored in the database. 
+
+***
+**[[Implementing Pilot on BDI Platform]]**
+1. [[Install the BDI Platform]] 
+2. **[[Prepare your stack]]**
+3. [[Build your workflow]]  
+4. [[Start a new pipeline]]
