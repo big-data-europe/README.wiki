@@ -92,3 +92,11 @@ my-service:
 ```
 
 That's it! Your microservice should now be watched by the init-daemon for any changes to its health_status. 
+
+***
+**[[Implementing Pilot on BDE Stack]]**
+1. [[List the required images and dependencies]]     
+2. **[[Add support for the init daemon]]**  
+3. [[Build a pipeline flow]]  
+4. [[Create a configuration for the Integrator UI]]
+5. [[Construct a docker-compose.yml file]]  
