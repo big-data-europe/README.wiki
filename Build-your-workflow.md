@@ -22,3 +22,10 @@ Now that the workflow and steps are created and your service has joined the init
 
 You could for exemple ask if our service is ready to be started as follows:
 `curl http://initdaemon/canExecute?step=step_1`
+
+***
+**[[Implementing Pilot on BDI Platform]]**
+1. [[Install the BDI Platform]]
+2. [[Prepare your stack]]  
+3. **[[Build your workflow]]**
+4. [[Start a new pipeline]]
