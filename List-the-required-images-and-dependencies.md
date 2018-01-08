@@ -9,3 +9,11 @@ Hence, for that we will need the images:
 * The **mu-swarm-logger-service** image for logging docker container events)
 * The images needed for HTTP logging: **event-query**, **docker-watcher** & **har-transformation**.
 
+***
+**[[Implementing Pilot on BDE Stack]]**
+1. **[[List the required images and dependencies]]**
+2. [[Add support for the init daemon]]  
+3. [[Build a pipeline flow]]  
+4. [[Create a configuration for the Integrator UI]]
+5. [[Construct a docker-compose.yml file]]  
+
