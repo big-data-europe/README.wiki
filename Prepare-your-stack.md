@@ -52,8 +52,7 @@ networks:
 ```
 Once this is done, your services can reach the initdaemon as follows: `curl http://initdaemon/canExecute?step=step_1`
 
-### Create the interfaces to be displayed on the integrator-ui
-/!\ TODO /!\
+**As the init-daemon is using "initdaemon" as its container-name, please make sure you do not use the same name for another service.**
 
 ## Creating stack
 Browse to `http://integrator-ui.big-data-europe.aksw.org/` and click "swarm-ui" in the headers.
