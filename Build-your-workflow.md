@@ -41,7 +41,7 @@ services:
     ports:
       - "8890:8890"
 ```
-
+**Please make sure you do not set your container name to "initdaemon" as it will collide with the one provided with the BDI Platform. **
 ***
 Once these configurations are done, your services can reach the initdaemon you decided to use.
 You could for exemple ask if our service is ready to be started as follows:
