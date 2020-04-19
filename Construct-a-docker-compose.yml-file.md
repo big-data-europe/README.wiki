@@ -82,7 +82,7 @@ spark-master:
       VIRTUAL_PORT: "8080"
       INIT_DAEMON_STEP: "setup_spark"
       constraint: "node==<yourmasternode>"
-      LOG: "true # Log container's docker events into the database.
+      LOG: "true" # Log container's docker events into the database.
       logging: "true" # Log container's HTTP traffic.
 
 
